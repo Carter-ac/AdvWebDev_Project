@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>aspnet-CampusRequests-9fc4cdd6-3dd8-4bef-8b4c-ab76d2e91abb</UserSecretsId>
+    <UserSecretsId>aspnet-CampusRequests-9570e83f-f3b5-4579-80a3-969518a41bdd</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
