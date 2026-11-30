@@ -1,0 +1,25 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Map test</title>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
+  <script src="https://js.arcgis.com/4.31/"></script>
+  <style>#map { height: 400px; }</style>
+</head>
+<body>
+  <p id="out">Click a building to select it</p>
+  <div id="map"></div>
+
+  <script type="module">
+    import { BuildingMap } from '/js/map.js';
+    const out = document.querySelector('#out');
+
+    const buildingMap = new BuildingMap((id, name) => {out.textContent = `${name} (Building_I ${id})`});
+    if (!buildingMap.start('map')) {
+      out.textContent = "Map unavailable"
+    }
+</script>
+</body>
+</html>
