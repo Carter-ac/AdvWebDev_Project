@@ -1,0 +1,1096 @@
+{
+  "objectIdFieldName": "FID",
+  "uniqueIdField": {
+    "name": "FID",
+    "isSystemMaintained": true
+  },
+  "globalIdFieldName": "GlobalID_2",
+  "geometryType": "esriGeometryPolygon",
+  "spatialReference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "fields": [
+    {
+      "name": "Building_N",
+      "type": "esriFieldTypeString",
+      "alias": "Building Name",
+      "sqlType": "sqlTypeOther",
+      "length": 254,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Abbreviati",
+      "type": "esriFieldTypeString",
+      "alias": "Abbreviation",
+      "sqlType": "sqlTypeOther",
+      "length": 254,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Building_I",
+      "type": "esriFieldTypeDouble",
+      "alias": "Building ID",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Address",
+      "type": "esriFieldTypeString",
+      "alias": "Address",
+      "sqlType": "sqlTypeOther",
+      "length": 254,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Campus",
+      "type": "esriFieldTypeString",
+      "alias": "Campus",
+      "sqlType": "sqlTypeOther",
+      "length": 254,
+      "domain": null,
+      "defaultValue": null
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "Building_N": "Building 7",
+        "Abbreviati": "A407",
+        "Building_I": 407,
+        "Address": "69 Dogwood Ave, Bldg 7",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 178",
+        "Abbreviati": "A178",
+        "Building_I": 178,
+        "Address": "69 Dogwood Ave, Bldg 178",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 52",
+        "Abbreviati": "A452",
+        "Building_I": 452,
+        "Address": "69 Dogwood Ave, Bldg 52",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 6",
+        "Abbreviati": "A406",
+        "Building_I": 406,
+        "Address": "69 Dogwood Ave, Bldg 6",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "COM Student Center",
+        "Abbreviati": "A212",
+        "Building_I": 212,
+        "Address": "69 Dogwood Ave, Bldg 212",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 60",
+        "Abbreviati": "A460",
+        "Building_I": 460,
+        "Address": "69 Dogwood Ave, Bldg 60",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 119",
+        "Abbreviati": "A119",
+        "Building_I": 119,
+        "Address": "69 Dogwood Ave, Bldg 119",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 4",
+        "Abbreviati": "A404",
+        "Building_I": 404,
+        "Address": "69 Dogwood Ave, Bldg 4",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 1",
+        "Abbreviati": "A401",
+        "Building_I": 401,
+        "Address": "69 Dogwood Ave, Bldg 1",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 34",
+        "Abbreviati": "A434",
+        "Building_I": 434,
+        "Address": "69 Dogwood Ave, Bldg 34",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 2",
+        "Abbreviati": "A402",
+        "Building_I": 402,
+        "Address": "69 Dogwood Ave, Bldg 2",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "920 West Maple Street",
+        "Abbreviati": "A090",
+        "Building_I": 90,
+        "Address": "920 West Maple Street",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "918 West Maple",
+        "Abbreviati": "A157",
+        "Building_I": 157,
+        "Address": "918 West Maple Street",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "916 West Maple",
+        "Abbreviati": "A155",
+        "Building_I": 155,
+        "Address": "916 West Maple Street",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "914 West Maple",
+        "Abbreviati": "A156",
+        "Building_I": 156,
+        "Address": "914 West Maple Street",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "908 West Maple",
+        "Abbreviati": "A153",
+        "Building_I": 0,
+        "Address": "908 West Maple Street",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "902 West Maple",
+        "Abbreviati": "A096",
+        "Building_I": 96,
+        "Address": "902 West Maple Street",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "University School",
+        "Abbreviati": "A002",
+        "Building_I": 2,
+        "Address": "68 Martha Culp Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Johnson City Family Practice",
+        "Abbreviati": "A304",
+        "Building_I": 304,
+        "Address": "917 West Walnut Street",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Clinical Education Building",
+        "Abbreviati": "A080",
+        "Building_I": 80,
+        "Address": "325 North State of Franklin Road",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Clubhouse",
+        "Abbreviati": "A328",
+        "Building_I": 328,
+        "Address": "426 Treasure Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Central Receiving",
+        "Abbreviati": "A305",
+        "Building_I": 305,
+        "Address": "325 Treasure Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments C & D",
+        "Abbreviati": "A323",
+        "Building_I": 323,
+        "Address": "155 & 157 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Surplus Warehouse",
+        "Abbreviati": "A355",
+        "Building_I": 355,
+        "Address": "323 Treasure Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments A",
+        "Abbreviati": "A325",
+        "Building_I": 325,
+        "Address": "129 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments B",
+        "Abbreviati": "A327",
+        "Building_I": 327,
+        "Address": "520 Treasure Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments P-Q",
+        "Abbreviati": " ",
+        "Building_I": 329,
+        "Address": "279 & 281 Treasure Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments U",
+        "Abbreviati": "A106",
+        "Building_I": 106,
+        "Address": "1000 Centennial Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments I & J",
+        "Abbreviati": "A321",
+        "Building_I": 321,
+        "Address": "208 & 210 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments E & F",
+        "Abbreviati": "A326",
+        "Building_I": 326,
+        "Address": "223 & 225 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments N-0",
+        "Abbreviati": "A352",
+        "Building_I": 352,
+        "Address": "373 & 375 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments K",
+        "Abbreviati": "A324",
+        "Building_I": 324,
+        "Address": "176 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Wash House",
+        "Abbreviati": "A107",
+        "Building_I": 107,
+        "Address": "131 Pirates Cove",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Telecomm Building",
+        "Abbreviati": "A303",
+        "Building_I": 303,
+        "Address": "1103 Centennial Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments L-M",
+        "Abbreviati": "A351",
+        "Building_I": 351,
+        "Address": "319 & 321 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments R-S",
+        "Abbreviati": " ",
+        "Building_I": 331,
+        "Address": "278 & 280 Treasure Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "WETS FM Radio Station",
+        "Abbreviati": "A306",
+        "Building_I": 306,
+        "Address": "1125 Centennial Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments T",
+        "Abbreviati": "A105",
+        "Building_I": 105,
+        "Address": "1001 Centennial Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc Ridge Apartments G & H",
+        "Abbreviati": "A322",
+        "Building_I": 322,
+        "Address": "236 & 234 Buccaneer Ridge",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Parking Services Building",
+        "Abbreviati": "A068",
+        "Building_I": 68,
+        "Address": "132 Stout Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Davis Apartments B",
+        "Abbreviati": "A111",
+        "Building_I": 111,
+        "Address": "1272 Southwest Avenue",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Davis Apartments A",
+        "Abbreviati": "A110",
+        "Building_I": 110,
+        "Address": "1274 Southwest Avenue",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Sherrod Library",
+        "Abbreviati": "A320",
+        "Building_I": 320,
+        "Address": "344 J.L. Seehorn Jr. Road",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Governors Hall",
+        "Abbreviati": "A353",
+        "Building_I": 353,
+        "Address": "1385 Gilbreath Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Centennial Hall",
+        "Abbreviati": "A358",
+        "Building_I": 358,
+        "Address": "187 Stout Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Davis Apartments C",
+        "Abbreviati": "A112",
+        "Building_I": 112,
+        "Address": "1270 Southwest Avenue",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Sam Wilson Hall",
+        "Abbreviati": "A012",
+        "Building_I": 12,
+        "Address": "200 Ross Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Ernest C Ball Hall",
+        "Abbreviati": "A006",
+        "Building_I": 6,
+        "Address": "232 Sherrod Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Burleson Hall",
+        "Abbreviati": "A014",
+        "Building_I": 14,
+        "Address": "194 Sherrod Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "John P. Lamb Hall",
+        "Abbreviati": "A019",
+        "Building_I": 19,
+        "Address": "156 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Powell Hall",
+        "Abbreviati": "A130",
+        "Building_I": 130,
+        "Address": "205 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "DM Brown Hall",
+        "Abbreviati": "A003",
+        "Building_I": 3,
+        "Address": "173 Sherrod Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Mathes Hall",
+        "Abbreviati": "A005",
+        "Building_I": 5,
+        "Address": "216 Sherrod Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Campus Center Building",
+        "Abbreviati": "A011",
+        "Building_I": 11,
+        "Address": "176 Ross Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Yoakley Hall",
+        "Abbreviati": "A129",
+        "Building_I": 129,
+        "Address": "161 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Carter Hall",
+        "Abbreviati": "A127",
+        "Building_I": 127,
+        "Address": "120 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Gilbreath Hall",
+        "Abbreviati": "A010",
+        "Building_I": 10,
+        "Address": "441 Stout Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Roy S. Nicks Hall",
+        "Abbreviati": "A020",
+        "Building_I": 20,
+        "Address": "365 Stout Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Stone Hall",
+        "Abbreviati": "A128",
+        "Building_I": 128,
+        "Address": "115 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "D.P. Culp Center",
+        "Abbreviati": "A092",
+        "Building_I": 92,
+        "Address": "412 J.L. Seehorn Jr. Road",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Burgin E. Dossett Hall",
+        "Abbreviati": "A060",
+        "Building_I": 60,
+        "Address": "1276 Gilbreath Dr.",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Lucille Clement Hall",
+        "Abbreviati": "A134",
+        "Building_I": 134,
+        "Address": "1193 Jack Vest Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Luntsford Apartments",
+        "Abbreviati": "A140",
+        "Building_I": 140,
+        "Address": "391 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Warf-Pickel Hall",
+        "Abbreviati": "A008",
+        "Building_I": 8,
+        "Address": "128 North Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Lyle House",
+        "Abbreviati": "A015",
+        "Building_I": 15,
+        "Address": "142 Beller Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Mini-Dome",
+        "Abbreviati": "A007",
+        "Building_I": 7,
+        "Address": "1081 John Robert Bell Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Nell J. Dossett Hall",
+        "Abbreviati": "A133",
+        "Building_I": 133,
+        "Address": "339 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Ada Earnest House",
+        "Abbreviati": "A016",
+        "Building_I": 16,
+        "Address": "310 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "John Clack Chiller Plant",
+        "Abbreviati": "A041",
+        "Building_I": 41,
+        "Address": "1166 John Robert Bell Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Art Annex",
+        "Abbreviati": "A062",
+        "Building_I": 62,
+        "Address": "695 J.L. Seehorn Jr. Road",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Wilson-Wallis Hall",
+        "Abbreviati": "A017",
+        "Building_I": 17,
+        "Address": "258 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "1118 Seminole Drive",
+        "Abbreviati": "A159",
+        "Building_I": 159,
+        "Address": "1118 Seminole Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "West Hall",
+        "Abbreviati": "A132",
+        "Building_I": 132,
+        "Address": "289 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Brooks Gym",
+        "Abbreviati": "A009",
+        "Building_I": 9,
+        "Address": "1127 John Robert Bell Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Power Plant",
+        "Abbreviati": "A040",
+        "Building_I": 40,
+        "Address": "1165 John Robert Bell Dr.",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Astronomy Observatory",
+        "Abbreviati": "A310",
+        "Building_I": 310,
+        "Address": "1101 Narrow Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Ross Hall",
+        "Abbreviati": "A131",
+        "Building_I": 131,
+        "Address": "247 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "1110 Seminole Drive",
+        "Abbreviati": "A158",
+        "Building_I": 158,
+        "Address": "1110 Seminole Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Hutcheson Hall",
+        "Abbreviati": "A018",
+        "Building_I": 18,
+        "Address": "198 South Dossett Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "The Treehouse",
+        "Abbreviati": "A340",
+        "Building_I": 340,
+        "Address": "1109 John Robert Bell Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Wilbur Bond Building",
+        "Abbreviati": "A042",
+        "Building_I": 42,
+        "Address": "1380 Jack Vest Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Soccer Fields East & West",
+        "Abbreviati": "A095",
+        "Building_I": 95,
+        "Address": "437 & 439 Go Bucs Trail",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Innovation Laboratory",
+        "Abbreviati": "A341",
+        "Building_I": 341,
+        "Address": "2109 West Market Street, Hwy 11E",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Digital Media Center",
+        "Abbreviati": " ",
+        "Building_I": 541,
+        "Address": "2001 Millennium Place",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Rogers-Stout Hall",
+        "Abbreviati": "A021",
+        "Building_I": 21,
+        "Address": "309 Stout Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Center for Physical Activity",
+        "Abbreviati": "A330",
+        "Building_I": 330,
+        "Address": "1244 Jack Vest Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Marshall T. Nave Center",
+        "Abbreviati": "A701",
+        "Building_I": 701,
+        "Address": "1000 West E Street",
+        "Campus": "Elizabethton"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "McCune-Welch Hall",
+        "Abbreviati": "KGPT",
+        "Building_I": 301,
+        "Address": "1501 University Blvd",
+        "Campus": "Kingsport Center"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Reese Museum",
+        "Abbreviati": "A091",
+        "Building_I": 91,
+        "Address": "363 Stout Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Golf Maintenance Bldg",
+        "Abbreviati": " ",
+        "Building_I": 349,
+        "Address": "1103 Narrow Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Warren-Greene Golf Complex",
+        "Abbreviati": "A3560",
+        "Building_I": 350,
+        "Address": "105 Narrow Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Intramural Field House",
+        "Abbreviati": " ",
+        "Building_I": 513,
+        "Address": "1510 Seminole Dr",
+        "Campus": null
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Softball Stadium",
+        "Abbreviati": "A094",
+        "Building_I": 94,
+        "Address": "901 Ashley Road",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Thomas Baseball Stadium",
+        "Abbreviati": " ",
+        "Building_I": 470,
+        "Address": "1118 University Parkway",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "ETSU at Sevierville",
+        "Abbreviati": " ",
+        "Building_I": 503,
+        "Address": "709 Middle Creek Road",
+        "Campus": "Sevierville"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Fossil Site Annex Building",
+        "Abbreviati": " ",
+        "Building_I": 359,
+        "Address": " ",
+        "Campus": "Gray Fossil Site"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "ETSU Natural History Museum",
+        "Abbreviati": "A354",
+        "Building_I": 354,
+        "Address": "1212 Suncrest Drive",
+        "Campus": "Gray Fossil Site"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "ETSU at Valleybrook",
+        "Abbreviati": " ",
+        "Building_I": 501,
+        "Address": "142 Pickens Road",
+        "Campus": "Valleybrook"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Data Center",
+        "Abbreviati": "A030",
+        "Building_I": 30,
+        "Address": " ",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "William B Green Jr Stadium",
+        "Abbreviati": " ",
+        "Building_I": null,
+        "Address": " ",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Alexander Modular",
+        "Abbreviati": "A004",
+        "Building_I": 4,
+        "Address": "64 Martha Culp Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Parking Garage",
+        "Abbreviati": " ",
+        "Building_I": 104,
+        "Address": "1043 Jack Vest Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Buc-Ridge Security Building",
+        "Abbreviati": " ",
+        "Building_I": 100,
+        "Address": "204 Treasure Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Cardiology Building",
+        "Abbreviati": "A081",
+        "Building_I": 81,
+        "Address": "329 North State of Franklin Road",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Building 120",
+        "Abbreviati": "A120",
+        "Building_I": 120,
+        "Address": "69 Dogwood Ave, Bldg 120",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "ETSU Family Physicians of Kingsport",
+        "Abbreviati": "A309",
+        "Building_I": 309,
+        "Address": "102 East River Road",
+        "Campus": " "
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Bristol Family Practice",
+        "Abbreviati": "A313",
+        "Building_I": 313,
+        "Address": "208 Medical Park Boulevard",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "2213 N Greenwood Dr",
+        "Abbreviati": " ",
+        "Building_I": 166,
+        "Address": "2213 N Greenwood Dr",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "McQueen House",
+        "Abbreviati": " ",
+        "Building_I": 559,
+        "Address": "217 Donnelley St",
+        "Campus": "College of Medicine"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Child Study Center",
+        "Abbreviati": "A332",
+        "Building_I": 332,
+        "Address": "2101 Signal Drive",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Johnson City Community Theater",
+        "Abbreviati": " ",
+        "Building_I": 507,
+        "Address": " ",
+        "Campus": " "
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Water Tank",
+        "Abbreviati": " ",
+        "Building_I": 517,
+        "Address": " ",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Challenge Course Pavilion",
+        "Abbreviati": " ",
+        "Building_I": 540,
+        "Address": "505 Go Bucs Trail",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Johnson City Community Health Center",
+        "Abbreviati": " ",
+        "Building_I": 554,
+        "Address": "2151 Century Lane",
+        "Campus": "Main Campus"
+      }
+    },
+    {
+      "attributes": {
+        "Building_N": "Downtown Day Clinic",
+        "Abbreviati": " ",
+        "Building_I": 558,
+        "Address": "202 W. Fairview Ave",
+        "Campus": "College of Medicine"
+      }
+    }
+  ]
+}

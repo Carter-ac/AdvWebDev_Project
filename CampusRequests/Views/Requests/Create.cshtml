@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Create Request";
+}
+
+<link rel="stylesheet" href="~/css/createRequest.css" />
+
+<h1>Create Maintenance Request</h1>
+
+<form id="createRequestForm">
+
+    <label for="category">Category</label>
+    <select id="category" name="categoryId" required>
+
+
+        <option value="">Select a category</option>
+    </select>
+
+    <br />
+
+    <label for="description">Description</label>
+        <textarea id="description" name="description" maxlength="1500" required></textarea>
+
+    <br />
+
+    <label for="room">Room Number (optional)</label>
+        <input id="room" name="room" maxlength="10" />
+
+    <h2>Building</h2>
+
+    <label for="buildingSearch">Search Buildings via List</label>
+    <input id='buildingSearch' type="search" placeholder="Search by building name..." />
+
+    <div id="buildingResults"></div>
+
+
+    <h3>Or select a building via the map</h3>
+
+    <div id="map" style="height: 400px;"></div>
+
+
+    <p id="selectedBuilding">No building selected</p>
+
+    <input id="buildingId" name="buildingId" type="hidden" />
+
+    <button type="submit">Submit Request</button>
+
+</form>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css" />
+    <script src="https://js.arcgis.com/4.31/"></script>
+    <script type="module" src="~/js/createRequest.js"></script>
+}
