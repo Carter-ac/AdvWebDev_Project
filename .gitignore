@@ -7,6 +7,10 @@
 
 *.db
 
+# .NET generated files
+**/bin/
+**/obj/
+
 # User-specific files
 *.rsuser
 *.suo
