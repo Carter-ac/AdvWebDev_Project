@@ -72,6 +72,25 @@ class BuildingMap {
         this.#highlightHandle?.remove();
         this.#highlightHandle = this.#layerView?.highlight(feature);
     }
+
+    //Should zoom in on a building chose via the list
+    selectBuilding(buildingI) {
+        if (this.#layer === undefined || this.#view === undefined || typeof buildingI !== 'number' || Number.isNaN(buildingI))
+            return;
+
+        //Needed for ArcGIS, gets the layer for the building with the ID to zoom in
+            this.#layer.queryFeatures({
+                where: `Building_I = ${buildingI}`,
+                returnGeometry: true 
+            }).then((result) => {
+                const feature = result.features[0];
+                if (feature === undefined) {
+                    return;
+                }
+                this.highlight(feature);
+                this.#view.goTo({target: feature.geometry, zoom: 18 });
+                    })
+                }
 }
 
 export { BuildingMap };
