@@ -14,7 +14,7 @@ public class MaintenanceRequest
 
     public RequestStatus Status {get; set;} = RequestStatus.Submitted;
     [Range(1,5)] //1 is the lowest and 5 is the highest. can be set by maintenance staff to give things priority. Not by client
-
+    public int Priority { get; set; } = 1;
     public DateTime DateSubmitted {get; set;} = DateTime.Now;
     public DateTime? DateResolved {get; set;}
 

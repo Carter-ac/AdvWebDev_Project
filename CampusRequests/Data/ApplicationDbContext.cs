@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+
 using CampusRequests.Models;
 
 namespace CampusRequests.Data;
@@ -16,13 +17,13 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         base.OnModelCreating(builder);
         
-        // ---------- Building ----------
+        // Building
         builder.Entity<Building>(e =>
         {
             e.HasIndex(b => b.ArcGisBuildingId).IsUnique();
         });
         
-        // ---------- Department ----------
+        // Departments
         builder.Entity<Department>(e =>
         {
             e.HasIndex(d => d.Name).IsUnique();
@@ -32,7 +33,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
              .OnDelete(DeleteBehavior.SetNull);
         });
         
-        // ---------- Category ----------
+        // Categories
         builder.Entity<Category>(e =>
         {
             e.HasIndex(c => new { c.DepartmentId, c.Name }).IsUnique();
@@ -42,7 +43,28 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
              .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // ---------- MaintenanceRequest ----------
+        //Departments seed
+        builder.Entity<Department>().HasData(
+            new Department { Id = 1, Name = "Routine Maintenance"},
+            new Department { Id = 2, Name = "IT"},
+            new Department { Id = 3, Name = "Grounds / Landscaping"}
+        );
+
+        builder.Entity<Category>().HasData(
+            new Category { Id = 1, Name = "Plumbing", DepartmentId = 1},
+            new Category { Id = 2, Name = "Electrical", DepartmentId = 1},
+            new Category { Id = 3, Name = "Heating/Cooling", DepartmentId = 1},
+            new Category { Id = 4, Name = "General maintenance", DepartmentId = 1},
+            new Category { Id = 5, Name = "Campus Computer Issue", DepartmentId = 2},
+            new Category { Id = 6, Name = "Website Issues", DepartmentId = 2},
+            new Category { Id = 7, Name = "Classroom Technology", DepartmentId = 2},
+            new Category { Id = 8, Name = "Audio/Visual Equipment", DepartmentId = 2},
+            new Category { Id = 9, Name = "Landscaping", DepartmentId = 3 },
+            new Category { Id = 10, Name = "Outdoor Lighting", DepartmentId = 3 },
+            new Category { Id =11, Name = "Sidewalk Repairs", DepartmentId = 3 }
+        );
+
+        //Maintenanc e
         builder.Entity<MaintenanceRequest>(e =>
         {
             e.Property(r => r.Status).HasConversion<string>().HasMaxLength(20);
@@ -71,15 +93,15 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
              .OnDelete(DeleteBehavior.Restrict);
  
             e.HasMany(r => r.Notes)
-             .WithOne()
-             .HasForeignKey(n => n.MaintenanceRequestId)
-             .OnDelete(DeleteBehavior.Cascade);
+            .WithOne(n => n.MaintenanceRequest)
+            .HasForeignKey(n => n.MaintenanceRequestId)
+            .OnDelete(DeleteBehavior.Cascade);
  
             e.HasMany(r => r.Tags)
              .WithMany(t => t.Requests);
         });
  
-        // ---------- Note ----------
+        // notes
         builder.Entity<Note>(e =>
         {
             e.HasOne(n => n.Author)
@@ -88,7 +110,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
              .OnDelete(DeleteBehavior.Restrict);
         });
         
-        // ---------- Tag ----------
+        // tags
         builder.Entity<Tag>(e =>
         {
             e.HasIndex(t => t.Name).IsUnique();

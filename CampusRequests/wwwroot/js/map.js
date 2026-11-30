@@ -59,6 +59,7 @@ class BuildingMap {
                         this.highlight(hit.graphic);
                         const attributes = hit.graphic.attributes;
                         this.#buildingSelected(attributes.Building_I, attributes.Building_N);
+                        this.#view.goTo(hit.graphic.geometry.extent.expand(1.5)); //Should zoom in?
                     });
                 });
             }
@@ -72,6 +73,30 @@ class BuildingMap {
         this.#highlightHandle?.remove();
         this.#highlightHandle = this.#layerView?.highlight(feature);
     }
+
+    selectBuilding(buildingI) {
+    if (!this.#view || !this.#layer) {
+        return;
+    }
+
+    this.#layer.queryFeatures({
+        where: `Building_I = ${buildingI}`,
+        returnGeometry: true,
+        outFields: ['Building_I', 'Building_N']
+    }).then((results) => {
+        if (results.features.length === 0) {
+            console.log("Building not found.");
+            return;
+        }
+
+        const feature = results.features[0];
+
+        this.#view.goTo(feature.geometry.extent.expand(5));
+    });
 }
+
+}
+
+
 
 export { BuildingMap };
