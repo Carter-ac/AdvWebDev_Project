@@ -115,6 +115,17 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         {
             e.HasIndex(t => t.Name).IsUnique();
         });
+
+        //Tag seeding
+        builder.Entity<Tag>().HasData(
+            new Tag { Id = 1, Name = "Recurring Issue"},
+            new Tag { Id = 2, Name = "Safety Concern"},
+            new Tag { Id = 3, Name = "Accessibility issue"},
+            new Tag { Id = 4, Name = "Damaged Equipment"},
+            new Tag { Id = 5, Name = "Multiple locations"},
+            new Tag { Id = 6, Name = "Health Concern"},
+            new Tag { Id = 7, Name = "Unusual Damage"} //Just gonna lump things like property and water damage together.
+        );
     }
 }
 

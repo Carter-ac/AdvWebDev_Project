@@ -48,6 +48,30 @@ async function loadCategories() {
 }
 
 
+async function loadTags() {
+    const response = await fetch("/api/tags");
+
+    if (!response.ok) {
+        throw new Error("tags did not load")
+    }
+    const tags = await response.json();
+    const tagOptions = document.querySelector("#tagOptions");
+
+    tags.forEach(tag => {
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.name = "tagIds";
+        checkbox.value = tag.id;
+
+        label.appendChild(checkbox);
+        label.append(` ${tag.name}`);
+        tagOptions.appendChild(label);
+        tagOptions.appendChild(document.createElement('br'));
+    })
+}
+
 
 
 
@@ -99,6 +123,20 @@ loadBuildings().then(data => {
     buildings = data;
 });
 loadCategories();
+loadTags();
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 //Should submit it to app.db
@@ -111,7 +149,8 @@ document.querySelector('#createRequestForm').addEventListener('submit', async (e
         description: form.elements['description'].value,
         room: form.elements['room'].value,
         buildingId: Number(document.querySelector('#buildingId').value),
-        categoryId: Number(form.elements['categoryId'].value)
+        categoryId: Number(form.elements['categoryId'].value),
+        tagIds: Array.from(document.querySelectorAll('input[name="tagIds"]:checked')).map(tag => Number(tag.value))
     };
 
     const response = await fetch('/api/requests', {

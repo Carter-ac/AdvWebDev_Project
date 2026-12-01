@@ -41,6 +41,8 @@ public class MaintenanceRequestsController : ControllerBase
             return BadRequest("Category doesnt exist");
         }
 
+        var tags = await _context.Tags.Where(t => request.TagIds.Contains(t.Id)).ToListAsync();
+
         var newRequest = new MaintenanceRequest
         {
             Description = request.Description,
@@ -48,12 +50,23 @@ public class MaintenanceRequestsController : ControllerBase
             BuildingId = building.Id,
             CategoryId = request.CategoryId,
             DepartmentId = category.DepartmentId,
-            SubmitterId = User.FindFirstValue(ClaimTypes.NameIdentifier)!
+            SubmitterId = User.FindFirstValue(ClaimTypes.NameIdentifier)!,
+            Tags = tags
         };
 
         _context.MaintenanceRequests.Add(newRequest);
         await _context.SaveChangesAsync();
 
-        return Ok(newRequest);
+        return Ok(new
+        {           
+            newRequest.Id,
+            newRequest.Description,
+            newRequest.Room,
+            newRequest.BuildingId,
+            newRequest.CategoryId,
+            newRequest.DepartmentId,
+            Tags = newRequest.Tags.Select(t => t.Name)
+        });
+        //So originally, maintenance request had a collection of tags but tags had a collection of requests creating a loop. I could not figure it out for the life of me so Chat helped me out by telling me to return only the info needed instead of the entire object.
     }
 }
