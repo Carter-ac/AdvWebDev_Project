@@ -356,6 +356,43 @@ namespace CampusRequests.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Recurring Issue"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Safety Concern"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Accessibility issue"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Damaged Equipment"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Multiple locations"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Health Concern"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Unusual Damage"
+                        });
                 });
 
             modelBuilder.Entity("MaintenanceRequestTag", b =>
