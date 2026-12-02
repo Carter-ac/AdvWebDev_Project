@@ -11,11 +11,9 @@
             <div class="d-flex gap-2 flex-wrap">
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <a class="btn btn-gold btn-lg" asp-controller="Requests" asp-action="Create">New Request</a>
-                        <a class="btn btn-outline-primary btn-lg" asp-controller="Requests" asp-action="Index">My Requests</a>
-                    }
+                    <a class="btn btn-gold btn-lg" asp-controller="Requests" asp-action="Create">New Request</a>
+                    <a class="btn btn-outline-primary btn-lg" asp-controller="Requests" asp-action="Index">My Requests</a>
+                    <a class="btn btn-outline-primary btn-lg" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
                 }
                 else
                 {
