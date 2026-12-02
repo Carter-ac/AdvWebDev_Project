@@ -97,3 +97,32 @@ body {
 .tag-chip { display: inline-block; background: #eef2f8; color: var(--etsu-navy); border-radius: 1rem; padding: .15rem .6rem; font-size: .8rem; margin-right: .25rem; }
 .note { border-left: 4px solid var(--etsu-navy); background: #f7f9fc; padding: .75rem 1rem; margin-bottom: .75rem; border-radius: 0 .5rem .5rem 0; }
 .note-resolution { border-left-color: #14532d; background: #eef8f1; }
+
+.app-nav {
+  --bs-navbar-color: #fff;
+  --bs-navbar-hover-color: var(--etsu-gold);
+  --bs-navbar-active-color: var(--etsu-gold);
+}
+.app-nav .btn-link.nav-link { color: #fff; text-decoration: none; }
+.app-nav .btn-link.nav-link:hover,
+.app-nav .btn-link.nav-link:focus { color: var(--etsu-gold); }
+
+/* Login / Register */
+.auth-wrap { max-width: 440px; margin: 2.5rem auto 3rem; }
+
+.auth-card {
+  background: #fff;
+  border: 1px solid #dde3ec;
+  border-top: 5px solid var(--etsu-gold);
+  border-radius: .75rem;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 6px 20px rgba(4, 30, 66, .12);
+}
+.auth-title { font-size: 1.75rem; font-weight: 800; color: var(--etsu-navy); margin-bottom: .25rem; }
+.auth-sub { color: #444; margin-bottom: 1.5rem; }
+
+.auth-links { display: flex; flex-direction: column; gap: .35rem; margin-top: 1rem; font-size: .95rem; }
+.auth-switch { text-align: center; margin-top: 1.25rem; color: #333; }
+
+.auth-card .form-check-input:checked { background-color: var(--etsu-navy); border-color: var(--etsu-navy); }
+.auth-card .form-control:focus { border-color: var(--etsu-navy); }

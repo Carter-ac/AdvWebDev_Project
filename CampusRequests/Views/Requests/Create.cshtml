@@ -2,59 +2,72 @@
     ViewData["Title"] = "Create Request";
 }
 
-<link rel="stylesheet" href="~/css/createRequest.css" />
+<link rel="stylesheet" href="~/css/createRequest.css" asp-append-version="true" />
 
-<h1>Create Maintenance Request</h1>
+<div class="create-wrap">
+    <header class="create-header">
+        <h1>Create Maintenance Request</h1>
+        <p>Tell us what's wrong and where. We'll send it to the right department.</p>
+    </header>
 
-<form id="createRequestForm">
+    <form id="createRequestForm">
 
-    <label for="category">Category</label>
-    <select id="category" name="categoryId" required>
+        <section class="form-section" aria-labelledby="sec-issue">
+            <h2 id="sec-issue"><span class="sec-num" aria-hidden="true">1</span> The issue</h2>
 
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label for="category" class="form-label">Category</label>
+                    <select id="category" name="categoryId" class="form-select" required>
+                        <option value="">Select a category</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="room" class="form-label">Room number</label>
+                    <input id="room" name="room" maxlength="10" class="form-control" required />
+                </div>
+                <div class="col-12">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="description" maxlength="1500" rows="4"
+                              class="form-control" required></textarea>
+                    <div class="form-text">Up to 1500 characters.</div>
+                </div>
+            </div>
+        </section>
 
-        <option value="">Select a category</option>
-    </select>
+        <section class="form-section" aria-labelledby="sec-tags">
+            <h2 id="sec-tags"><span class="sec-num" aria-hidden="true">2</span> Additional information</h2>
+            <p class="section-hint">Select any tags that may apply.</p>
+            <div id="tagOptions"></div>
+        </section>
 
-    <br />
+        <section class="form-section" aria-labelledby="sec-building">
+            <h2 id="sec-building"><span class="sec-num" aria-hidden="true">3</span> Building</h2>
 
-    <label for="description">Description</label>
-        <textarea id="description" name="description" maxlength="1500" required></textarea>
+            <label for="buildingSearch" class="form-label">Search buildings via list</label>
+            <div class="search-wrap">
+                <input id="buildingSearch" type="search" class="form-control"
+                       placeholder="Search by building name..." autocomplete="off" />
+                <div id="buildingResults"></div>
+            </div>
 
-    <br />
+            <p class="map-label">Or select a building on the map</p>
+            <div id="map"></div>
 
-    <label for="room">Room Number</label>
-        <input id="room" name="room" maxlength="10" required />
+            <p id="selectedBuilding" class="selected-pill">No building selected</p>
+            <input id="buildingId" name="buildingId" type="hidden" />
+        </section>
 
-    <br />
-    <h2>Additional Information:</h2>
-    <P>Select any tags that may apply</P>
-    <div id="tagOptions"></div>
+        <p id="submitMessage" role="status" aria-live="polite"></p>
 
-    <h2>Building</h2>
-
-    <label for="buildingSearch">Search Buildings via List</label>
-    <input id='buildingSearch' type="search" placeholder="Search by building name..." />
-
-    <div id="buildingResults"></div>
-
-
-    <h3>Or select a building via the map</h3>
-
-    <div id="map" style="height: 400px;"></div>
-
-
-    <p id="selectedBuilding">No building selected</p>
-
-    <input id="buildingId" name="buildingId" type="hidden" />
-
-
-    <p id="submitMessage"></p>
-    <button type="submit">Submit Request</button>
-
-</form>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-gold btn-lg">Submit Request</button>
+        </div>
+    </form>
+</div>
 
 @section Scripts {
     <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css" />
     <script src="https://js.arcgis.com/4.31/"></script>
-    <script type="module" src="~/js/createRequest.js"></script>
+    <script type="module" src="~/js/createRequest.js" asp-append-version="true"></script>
 }

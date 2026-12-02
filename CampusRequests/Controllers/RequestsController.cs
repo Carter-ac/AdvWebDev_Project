@@ -7,17 +7,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CampusRequests.Controllers;
 
-/// <summary>
 /// Student-facing pages: create a request, list your own requests,
 /// view details, add notes, and hide completed requests.
-/// </summary>
 [Authorize]
 public class RequestsController(ApplicationDbContext db) : Controller
 {
-    /// <summary>Shows the request form.</summary>
+    /// Shows the request form.
     public IActionResult Create() => View();
 
-    /// <summary>Lists the logged-in user's non-hidden requests, newest first.</summary>
+    /// Lists the logged-in user's non-hidden requests, newest first.
     public async Task<IActionResult> Index()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -32,8 +30,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return View(requests);
     }
 
-    /// <summary>Shows one request, only if it belongs to the current user.</summary>
-    /// <param name="id">The request id.</param>
+    /// Shows one request, only if it belongs to the current user.
     public async Task<IActionResult> Details(int id)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -49,9 +46,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return View(request);
     }
 
-    /// <summary>Adds a user note to one of the current user's requests.</summary>
-    /// <param name="id">The request id.</param>
-    /// <param name="text">The note text (required, max 1500 chars).</param>
+    /// Adds a user note to one of the current user's requests.
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> AddNote(int id, string text)
     {
@@ -77,8 +72,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return RedirectToAction(nameof(Details), new { id });
     }
 
-    /// <summary>Hides a completed request from the user's list.</summary>
-    /// <param name="id">The request id.</param>
+    /// Hides a completed request from the user's list.
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Hide(int id)
     {
