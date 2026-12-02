@@ -13,6 +13,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
@@ -23,6 +24,43 @@ using (var scope = app.Services.CreateScope())
     var path = Path.Combine(app.Environment.WebRootPath, "data", "buildings.json");
 
     await BuildingSeeder.SeedAsync(db, path);
+
+    var roles = scope.ServiceProvider
+        .GetRequiredService<RoleManager<IdentityRole>>();
+    
+    var users = scope.ServiceProvider
+        .GetRequiredService<UserManager<ApplicationUser>>();
+
+    string[] roleNames = { "Student", "Staff", "Admin" };
+
+    foreach (var role in roleNames)
+    {
+        if (!await roles.RoleExistsAsync(role))
+        {
+            Ensure(await roles.CreateAsync(
+                new IdentityRole(role)));
+        }
+    }
+
+    var adminEmail = builder.Configuration["Dashboard:AdminEmail"];
+
+    foreach (var user in await users.Users.ToListAsync())
+    {
+        if (!string.IsNullOrWhiteSpace(adminEmail) &&
+        string.Equals(user.Email, adminEmail,
+            StringComparison.OrdinalIgnoreCase))
+        {
+            if (!await users.IsInRoleAsync(user, "Admin"))
+            {
+                Ensure(await users.AddToRoleAsync(user, "Admin"));
+            }
+        }
+
+        else if (!(await users.GetRolesAsync(user)).Any())
+        {
+            Ensure(await users.AddToRoleAsync(user, "Student"));
+        }
+    }
 }
 
 // Configure the HTTP request pipeline.
@@ -54,3 +92,12 @@ app.MapRazorPages()
    .WithStaticAssets();
 
 app.Run();
+
+static void Ensure(IdentityResult result)
+{
+    if (!result.Succeeded)
+    {
+        throw new InvalidOperationException(
+            string.Join("; ", result.Errors.Select(e => e.Description)));
+    }
+}

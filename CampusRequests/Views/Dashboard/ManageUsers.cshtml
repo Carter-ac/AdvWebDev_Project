@@ -1,0 +1,98 @@
+
+@model List<CampusRequests.Controllers.DashboardUser>
+
+@{
+    ViewData["Title"] = "Manage Users";
+    var departments = (List<Department>)ViewBag.Departments;
+}
+
+<h1>Manage Users</h1>
+
+<a asp-action="Index" class="btn btn-secondary mb-3">
+    Back to Dashboard
+</a>
+
+<table class="table table-striped align-middle">
+
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Current Role</th>
+            <th>Assignment</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var account in Model)
+        {
+            <tr>
+
+                <td>@account.User.Email</td>
+
+                <td>@string.Join(", ", account.Roles)</td>
+
+                <td>
+
+                    @if (account.Roles.Contains("Admin"))
+                    {
+                        <span>Administrator (Protected)</span>
+                    }
+                    else
+                    {
+                        <form asp-action="SetRole"
+                              method="post"
+                              class="d-flex gap-2">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@account.User.Id" />
+
+                            <select name="role"
+                                    class="form-select">
+
+                                <option value="Student"
+                                        selected="@(!account.Roles.Contains("Staff"))">
+                                    Student
+                                </option>
+
+                                <option value="Staff"
+                                        selected="@(account.Roles.Contains("Staff"))">
+                                    Staff
+                                </option>
+
+                            </select>
+
+                            <select name="departmentId"
+                                    class="form-select">
+
+                                <option value="">
+                                    No Department
+                                </option>
+
+                                @foreach (var department in departments)
+                                {
+                                    <option value="@department.Id"
+                                            selected="@(account.User.DepartmentId == department.Id)">
+                                        @department.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Save
+                            </button>
+
+                        </form>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
