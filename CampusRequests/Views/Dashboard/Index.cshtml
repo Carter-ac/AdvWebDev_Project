@@ -1,0 +1,267 @@
+
+@model List<MaintenanceRequest>
+
+@{
+    string mode = ViewBag.Mode;
+    ViewData["Title"] = mode + " Dashboard";
+    var departments = (List<Department>)ViewBag.Departments;
+}
+
+<h1>@mode Dashboard</h1>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-info">
+        @message
+    </div>
+}
+
+<div class="mb-3">
+    @if (mode == "Student")
+    {
+        <a class="btn btn-primary"
+           asp-controller="Requests"
+           asp-action="Create">
+            New Request
+        </a>
+    }
+
+    @if (mode == "Admin")
+    {
+        <a class="btn btn-primary"
+           asp-action="ManageUsers">
+            Manage Users
+        </a>
+    }
+</div>
+
+<!-- Dashboard statistics -->
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card card-body">
+            <h5>Submitted</h5>
+            <h2>
+                @Model.Count(r => r.Status == RequestStatus.Submitted)
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-body">
+            <h5>In Progress</h5>
+            <h2>
+                @Model.Count(r => r.Status == RequestStatus.InProgress)
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-body">
+            <h5>Completed</h5>
+            <h2>
+                @Model.Count(r => r.Status == RequestStatus.Completed)
+            </h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Search and filters -->
+
+<form method="get" class="row g-2 mb-4">
+
+    <div class="col-md">
+        <label>Search Requests</label>
+
+        <input name="search"
+               class="form-control"
+               placeholder="Search description or building"
+               value="@Context.Request.Query["search"]" />
+    </div>
+
+    <div class="col-md">
+        <label>Status</label>
+
+        <select name="status" class="form-select">
+            <option value="">All Statuses</option>
+
+            @foreach (var status in Enum.GetValues<RequestStatus>())
+            {
+                <option value="@status"
+                        selected="@(Context.Request.Query["status"].ToString() == status.ToString())">
+                    @status
+                </option>
+            }
+        </select>
+    </div>
+
+    @if (mode == "Admin")
+    {
+        <div class="col-md">
+            <label>Department</label>
+
+            <select name="departmentId" class="form-select">
+                <option value="">All Departments</option>
+
+                @foreach (var department in departments)
+                {
+                    <option value="@department.Id"
+                            selected="@(Context.Request.Query["departmentId"].ToString() == department.Id.ToString())">
+                        @department.Name
+                    </option>
+                }
+            </select>
+        </div>
+    }
+
+    <div class="col-auto align-self-end">
+        <button class="btn btn-primary">
+            Filter
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+
+</form>
+
+<!-- Requests table -->
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Building</th>
+                <th>Room</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Date Submitted</th>
+
+                @if (mode != "Student")
+                {
+                    <th>Submitted By</th>
+                    <th>Actions</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var request in Model)
+            {
+                <tr>
+
+                    <td>@request.Id</td>
+                    <td>@request.Category?.Name</td>
+                    <td>@request.Description</td>
+                    <td>@request.Building?.Name</td>
+                    <td>@request.Room</td>
+                    <td>@request.Department?.Name</td>
+
+                    <td>
+                        @if (request.Status == RequestStatus.Submitted)
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Submitted
+                            </span>
+                        }
+                        else if (request.Status == RequestStatus.InProgress)
+                        {
+                            <span class="badge bg-primary">
+                                In Progress
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                Completed
+                            </span>
+                        }
+                    </td>
+
+                    <td>@request.Priority</td>
+
+                    <td>
+                        @request.DateSubmitted.ToString("g")
+                    </td>
+
+                    @if (mode != "Student")
+                    {
+                        <td>@request.Submitter?.Email</td>
+
+                        <td>
+
+                            @if (mode == "Staff" &&
+                                 request.Status == RequestStatus.Submitted)
+                            {
+                                <form asp-action="Claim" method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@request.Id" />
+
+                                    <button class="btn btn-primary btn-sm">
+                                        Claim
+                                    </button>
+
+                                </form>
+                            }
+
+                            @if (request.Status == RequestStatus.InProgress)
+                            {
+                                <form asp-action="Resolve" method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@request.Id" />
+
+                                    <button class="btn btn-success btn-sm">
+                                        Resolve
+                                    </button>
+
+                                </form>
+                            }
+
+                            @if (mode == "Admin")
+                            {
+                                <form asp-action="Delete"
+                                      method="post"
+                                      onsubmit="return confirm('Delete this request?');">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@request.Id" />
+
+                                    <button class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+
+                                </form>
+                            }
+
+                        </td>
+                    }
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>No requests found.</p>
+}
