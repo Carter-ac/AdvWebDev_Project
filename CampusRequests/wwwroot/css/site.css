@@ -46,8 +46,6 @@ body {
 
 .navbar-brand { font-weight: 700; color: var(--etsu-gold) !important; }
 .app-nav { background: var(--etsu-navy); border-bottom: 4px solid var(--etsu-gold); }
-.app-nav .nav-link { color: #fff; }
-.app-nav .nav-link:hover, .app-nav .nav-link:focus { color: var(--etsu-gold); }
 
 .footer { background: var(--etsu-navy); color: #fff; padding: 1rem 0; }
 .footer a { color: var(--etsu-gold); }
@@ -103,9 +101,6 @@ body {
   --bs-navbar-hover-color: var(--etsu-gold);
   --bs-navbar-active-color: var(--etsu-gold);
 }
-.app-nav .btn-link.nav-link { color: #fff; text-decoration: none; }
-.app-nav .btn-link.nav-link:hover,
-.app-nav .btn-link.nav-link:focus { color: var(--etsu-gold); }
 
 /* Login / Register */
 .auth-wrap { max-width: 440px; margin: 2.5rem auto 3rem; }
@@ -126,3 +121,59 @@ body {
 
 .auth-card .form-check-input:checked { background-color: var(--etsu-navy); border-color: var(--etsu-navy); }
 .auth-card .form-control:focus { border-color: var(--etsu-navy); }
+
+/* Identity "Manage your account" pages (default Identity UI markup) */
+main > h1 {
+  color: var(--etsu-navy);
+  font-weight: 800;
+  margin: 1.5rem 0 .25rem;
+}
+main > div > h2 { font-size: 1.1rem; color: #444; font-weight: 500; }
+main > div > hr { border-top: 3px solid var(--etsu-gold); opacity: 1; margin: .75rem 0 1.5rem; }
+
+/* Side menu */
+main .nav-pills {
+  --bs-nav-pills-link-active-bg: var(--etsu-navy);
+  --bs-nav-pills-link-active-color: var(--etsu-gold);
+  background: #fff;
+  border: 1px solid #dde3ec;
+  border-top: 4px solid var(--etsu-gold);
+  border-radius: .5rem;
+  padding: .5rem;
+  gap: .25rem;
+}
+main .nav-pills .nav-link { color: var(--etsu-navy); font-weight: 600; border-radius: .4rem; }
+main .nav-pills .nav-link:hover,
+main .nav-pills .nav-link:focus { background: #eef2f8; }
+main .nav-pills .nav-link.active:hover { background: var(--etsu-navy); }
+
+/* Content panel */
+main > div > .row > .col-md-9 {
+  background: #fff;
+  border: 1px solid #dde3ec;
+  border-top: 4px solid var(--etsu-gold);
+  border-radius: .5rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(4, 30, 66, .06);
+}
+main > div > .row > .col-md-9 h3 { color: var(--etsu-navy); font-weight: 700; font-size: 1.25rem; }
+main > div > .row > .col-md-9 .btn-primary { font-weight: 600; }
+
+/* Navbar links: set directly so they always beat Bootstrap's variable chain */
+.app-nav .navbar-nav .nav-link,
+.app-nav .navbar-nav .nav-link:visited {
+  color: #fff;
+}
+.app-nav .navbar-nav .nav-link:hover,
+.app-nav .navbar-nav .nav-link:focus,
+.app-nav .navbar-nav .nav-link.active {
+  color: var(--etsu-gold);
+}
+.app-nav .navbar-nav .btn-link.nav-link {
+  color: #fff;
+  text-decoration: none;
+}
+.app-nav .navbar-nav .btn-link.nav-link:hover,
+.app-nav .navbar-nav .btn-link.nav-link:focus {
+  color: var(--etsu-gold);
+}
