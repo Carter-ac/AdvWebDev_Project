@@ -1,8 +1,66 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="home-split" aria-labelledby="home-title">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <p class="home-eyebrow">ETSU Campus Services</p>
+            <h1 id="home-title" class="home-title">Something broken?<br />Pin it on the map.</h1>
+            <p class="home-lead">Report maintenance and IT problems by building, and watch them move from submitted to solved.</p>
+            <div class="d-flex gap-2 flex-wrap">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn btn-gold btn-lg" asp-controller="Requests" asp-action="Create">New Request</a>
+                        <a class="btn btn-outline-primary btn-lg" asp-controller="Requests" asp-action="Index">My Requests</a>
+                    }
+                }
+                else
+                {
+                    <a class="btn btn-gold btn-lg" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+                    <a class="btn btn-outline-primary btn-lg" asp-area="Identity" asp-page="/Account/Register">Sign up</a>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="mock-card" aria-hidden="true">
+                <div class="mock-card-header">Request #1042 <span class="badge-status">In Progress</span></div>
+                <dl class="mb-0">
+                    <dt>Building</dt><dd>Sherrod Library</dd>
+                    <dt>Category</dt><dd>IT</dd>
+                    <dt>Issue</dt><dd>Projector won't turn on in Room 201</dd>
+                </dl>
+                <div class="mock-progress"><span></span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-band" aria-label="Highlights">
+    <div class="row text-center g-3">
+        <div class="col-md-4"><strong>Map or search</strong><span>Two ways to find your building</span></div>
+        <div class="col-md-4"><strong>Auto-routed</strong><span>Straight to the right department</span></div>
+        <div class="col-md-4"><strong>Live status</strong><span>Notes when it's resolved</span></div>
+    </div>
+</section>
+
+<section class="my-5" aria-labelledby="cat-heading">
+    <h2 id="cat-heading" class="text-center mb-4">What can you report?</h2>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="cat-tile"><span class="cat-icon" aria-hidden="true">🔧</span>
+                <h3 class="h5">Maintenance</h3><p>Leaks, lighting, heating, broken doors.</p></div>
+        </div>
+        <div class="col-md-4">
+            <div class="cat-tile"><span class="cat-icon" aria-hidden="true">💻</span>
+                <h3 class="h5">IT</h3><p>Projectors, Wi-Fi, lab computers.</p></div>
+        </div>
+        <div class="col-md-4">
+            <div class="cat-tile"><span class="cat-icon" aria-hidden="true">📋</span>
+                <h3 class="h5">Other</h3><p>Anything else that needs attention.</p></div>
+        </div>
+    </div>
+</section>

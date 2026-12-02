@@ -1,0 +1,74 @@
+@model CampusRequests.Models.MaintenanceRequest
+@{
+    ViewData["Title"] = $"Request #{Model.Id}";
+}
+
+<nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">My Requests</a></li>
+        <li class="breadcrumb-item active" aria-current="page">#@Model.Id</li>
+    </ol>
+</nav>
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-warning" role="alert">@err</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="detail-card p-4">
+            <div class="d-flex justify-content-between align-items-start">
+                <h1 class="h3">Request #@Model.Id</h1>
+                <span class="status status-@Model.Status.ToString().ToLower()">@Model.Status</span>
+            </div>
+            <p class="mt-3">@Model.Description</p>
+
+            @if (Model.Tags.Any())
+            {
+                <p>
+                    @foreach (var t in Model.Tags)
+                    {
+                        <span class="tag-chip">@t.Name</span>
+                    }
+                </p>
+            }
+        </div>
+
+        <h2 class="h5 mt-4">Notes &amp; updates</h2>
+        @if (!Model.Notes.Any())
+        {
+            <p class="text-muted">No notes yet.</p>
+        }
+        @foreach (var n in Model.Notes)
+        {
+            <div class="note @(n.IsResolution ? "note-resolution" : "")">
+                <strong>@(n.IsResolution ? "Resolution from staff" : "You")</strong>
+                <small class="text-muted ms-2">@n.DateCreated.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</small>
+                <p class="mb-0">@n.Text</p>
+            </div>
+        }
+
+        <form asp-action="AddNote" asp-route-id="@Model.Id" method="post" class="mt-3">
+            <label for="noteText" class="form-label">Add a note</label>
+            <textarea id="noteText" name="text" class="form-control" rows="3" maxlength="1500" required></textarea>
+            <button type="submit" class="btn btn-primary mt-2">Add note</button>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="detail-card p-4">
+            <h2 class="h6 text-uppercase">Details</h2>
+            <dl class="mb-0">
+                <dt>Building</dt><dd>@Model.Building?.Name</dd>
+                <dt>Room</dt><dd>@(Model.Room ?? "—")</dd>
+                <dt>Category</dt><dd>@Model.Category?.Name</dd>
+                <dt>Submitted</dt><dd>@Model.DateSubmitted.ToString("MMM d, yyyy h:mm tt")</dd>
+                @if (Model.DateResolved != null)
+                {
+                    <dt>Resolved</dt><dd>@Model.DateResolved.Value.ToString("MMM d, yyyy")</dd>
+                }
+            </dl>
+        </div>
+    </div>
+</div>

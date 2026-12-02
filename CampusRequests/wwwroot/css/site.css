@@ -29,3 +29,71 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+:root {
+  --etsu-navy: #041E42;
+  --etsu-gold: #FFC72C;
+  --bs-primary: #041E42;
+  --bs-primary-rgb: 4, 30, 66;
+  --bs-link-color: #0b4a9e;
+}
+
+.btn-primary { --bs-btn-bg: var(--etsu-navy); --bs-btn-border-color: var(--etsu-navy);
+  --bs-btn-hover-bg: #0b2f66; --bs-btn-hover-border-color: #0b2f66; }
+
+.btn-gold { background: var(--etsu-gold); color: var(--etsu-navy); font-weight: 600; border: 0; }
+.btn-gold:hover, .btn-gold:focus { background: #ffd65c; color: var(--etsu-navy); }
+
+.navbar-brand { font-weight: 700; color: var(--etsu-gold) !important; }
+.app-nav { background: var(--etsu-navy); border-bottom: 4px solid var(--etsu-gold); }
+.app-nav .nav-link { color: #fff; }
+.app-nav .nav-link:hover, .app-nav .nav-link:focus { color: var(--etsu-gold); }
+
+.footer { background: var(--etsu-navy); color: #fff; padding: 1rem 0; }
+.footer a { color: var(--etsu-gold); }
+
+.home-split { padding: 3rem 0 2rem; }
+.home-eyebrow { color: #0b4a9e; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+.home-title { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; color: var(--etsu-navy); line-height: 1.1; }
+.home-lead { font-size: 1.15rem; color: #333; max-width: 32rem; margin: 1rem 0 1.5rem; }
+
+.btn-outline-primary { --bs-btn-color: var(--etsu-navy); --bs-btn-border-color: var(--etsu-navy);
+  --bs-btn-hover-bg: var(--etsu-navy); --bs-btn-hover-border-color: var(--etsu-navy); }
+
+.mock-card { background: #fff; border: 2px solid var(--etsu-navy); border-radius: 1rem;
+  box-shadow: 10px 10px 0 var(--etsu-gold); padding: 1.25rem; transform: rotate(1.5deg); }
+.mock-card-header { font-weight: 700; color: var(--etsu-navy); display: flex; justify-content: space-between;
+  border-bottom: 1px solid #ddd; padding-bottom: .75rem; margin-bottom: .75rem; }
+.badge-status { background: var(--etsu-navy); color: var(--etsu-gold); font-size: .75rem; padding: .2rem .6rem; border-radius: 1rem; }
+.mock-card dt { font-size: .75rem; text-transform: uppercase; color: #555; margin-top: .5rem; }
+.mock-card dd { margin: 0; }
+.mock-progress { height: 8px; background: #e6e6e6; border-radius: 4px; margin-top: 1rem; overflow: hidden; }
+.mock-progress span { display: block; width: 60%; height: 100%; background: var(--etsu-gold); }
+
+.stats-band { background: var(--etsu-gold); color: var(--etsu-navy); border-radius: .75rem; padding: 1.5rem 1rem; }
+.stats-band strong { display: block; font-size: 1.25rem; }
+
+.cat-tile { background: #fff; border: 1px solid #dde3ec; border-left: 6px solid var(--etsu-navy);
+  border-radius: .5rem; padding: 1.25rem; height: 100%; transition: transform .15s, box-shadow .15s; }
+.cat-tile:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(4,30,66,.15); }
+.cat-icon { font-size: 1.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-tile { transition: none; }
+  .cat-tile:hover { transform: none; }
+}
+@media (max-width: 991px) { .mock-card { transform: none; } }
+
+.req-table thead th { background: var(--etsu-navy); color: #fff; }
+.empty-state { border: 2px dashed var(--etsu-navy); border-radius: .75rem; background: #f7f9fc; }
+
+/* Status badges: each pairs color with text so color is never the only cue (WCAG 1.4.1) */
+.status { display: inline-block; padding: .2rem .65rem; border-radius: 1rem; font-size: .8rem; font-weight: 600; }
+.status-submitted  { background: #e2e8f0; color: #1f2937; }
+.status-inprogress { background: var(--etsu-gold); color: var(--etsu-navy); }
+.status-completed  { background: #14532d; color: #fff; }
+
+.detail-card { background: #fff; border: 1px solid #dde3ec; border-top: 4px solid var(--etsu-gold); border-radius: .5rem; }
+.tag-chip { display: inline-block; background: #eef2f8; color: var(--etsu-navy); border-radius: 1rem; padding: .15rem .6rem; font-size: .8rem; margin-right: .25rem; }
+.note { border-left: 4px solid var(--etsu-navy); background: #f7f9fc; padding: .75rem 1rem; margin-bottom: .75rem; border-radius: 0 .5rem .5rem 0; }
+.note-resolution { border-left-color: #14532d; background: #eef8f1; }
