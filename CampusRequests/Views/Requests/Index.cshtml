@@ -1,0 +1,67 @@
+@model List<CampusRequests.Models.MaintenanceRequest>
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 my-4">
+    <h1 class="h2 mb-0">My Requests</h1>
+    <a class="btn btn-gold" asp-action="Create">+ New Request</a>
+</div>
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-warning" role="alert">@err</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="empty-state text-center p-5">
+        <p class="h5">You haven't submitted any requests yet.</p>
+        <a class="btn btn-gold mt-2" asp-action="Create">Report an issue</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle req-table">
+            <caption class="visually-hidden">Your submitted requests, newest first</caption>
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Issue</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Building</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Submitted</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <th scope="row">@r.Id</th>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@r.Id">
+                            @(r.Description.Length > 60 ? r.Description[..60] + "…" : r.Description)
+                        </a>
+                    </td>
+                    <td>@r.Category?.Name</td>
+                    <td>@r.Building?.Name</td>
+                    <td><span class="status status-@r.Status.ToString().ToLower()">@r.Status</span></td>
+                    <td>@r.DateSubmitted.ToString("MMM d, yyyy")</td>
+                    <td class="text-end">
+                        @if (r.Status == CampusRequests.Models.RequestStatus.Completed)
+                        {
+                            <form asp-action="Hide" asp-route-id="@r.Id" method="post"
+                                  onsubmit="return confirm('Hide this completed request?');">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Hide</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

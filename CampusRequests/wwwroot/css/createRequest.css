@@ -1,15 +1,125 @@
-#buildingResults {
-    display: none;
-    max-height: 200px;
-    overflow-y: auto;
-    border: 1px solid #000000;
-}
+/* Page container */
+.create-wrap { max-width: 860px; margin: 1.5rem auto 3rem; }
 
-.building-option {
-    padding: 8px;
+.create-header { margin-bottom: 1.5rem; }
+.create-header h1 { color: var(--etsu-navy); font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.create-header p { color: #444; margin: 0; }
+
+/* Each numbered card */
+.form-section {
+    background: #fff;
+    border: 1px solid #dde3ec;
+    border-top: 4px solid var(--etsu-gold);
+    border-radius: .5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(4, 30, 66, .06);
+}
+.form-section h2 {
+    font-size: 1.15rem;
+    color: var(--etsu-navy);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+.sec-num {
+    width: 1.9rem; height: 1.9rem; line-height: 1.9rem;
+    text-align: center; border-radius: 50%;
+    background: var(--etsu-navy); color: var(--etsu-gold);
+    font-size: .95rem; font-weight: 700;
+}
+.section-hint { color: #555; margin-bottom: .75rem; }
+.form-label { font-weight: 600; color: var(--etsu-navy); }
+
+/* Tags: JS builds <label><input> text</label><br>, so style those */
+#tagOptions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: .5rem;
+}
+#tagOptions br { display: none; }
+#tagOptions label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    border: 1px solid #c9d2e0;
+    border-radius: .5rem;
+    background: #f7f9fc;
     cursor: pointer;
 }
+#tagOptions label:hover { border-color: var(--etsu-navy); }
+#tagOptions label:has(input:checked) {
+    background: #fff6d9;
+    border-color: var(--etsu-gold);
+    font-weight: 600;
+}
+#tagOptions input { width: 1.1rem; height: 1.1rem; accent-color: var(--etsu-navy); }
 
-.building-option:hover {
-    background-color: #6f00ff;
+/* Building search dropdown (JS toggles display) */
+.search-wrap { position: relative; }
+#buildingResults {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--etsu-navy);
+    border-radius: 0 0 .5rem .5rem;
+    box-shadow: 0 8px 20px rgba(4, 30, 66, .2);
+}
+.building-option { padding: .55rem .9rem; cursor: pointer; border-bottom: 1px solid #eef1f6; }
+.building-option:last-child { border-bottom: 0; }
+.building-option:hover,
+.building-option:focus {
+    background-color: #041E42;
+    color: #FFC72C;
+}
+
+/* Map */
+.map-label { margin: 1.25rem 0 .5rem; font-weight: 600; color: var(--etsu-navy); }
+#map {
+    height: 400px;
+    width: 100%;
+    border: 2px solid var(--etsu-navy);
+    border-radius: .5rem;
+    overflow: hidden;
+    background: #eef1f6;
+}
+
+/* Selected building pill */
+.selected-pill {
+    display: inline-block;
+    margin: .9rem 0 0;
+    padding: .35rem .9rem;
+    background: #eef2f8;
+    border-left: 4px solid var(--etsu-gold);
+    border-radius: .25rem;
+    color: var(--etsu-navy);
+    font-weight: 600;
+}
+
+/* Message area: hidden while empty, alert-style when JS fills it */
+#submitMessage:empty { display: none; }
+#submitMessage {
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    background: #fff3cd;
+    border: 1px solid #e0c36a;
+    color: #4a3a00;
+    font-weight: 600;
+}
+
+.form-actions { display: flex; justify-content: flex-end; }
+.form-actions .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+@media (max-width: 575px) {
+    .form-section { padding: 1rem; }
+    #map { height: 320px; }
 }
