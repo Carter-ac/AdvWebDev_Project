@@ -77,4 +77,20 @@ public class MaintenanceRequestsController : ControllerBase
         });
         //So originally, maintenance request had a collection of tags but tags had a collection of requests creating a loop. I could not figure it out for the life of me so Chat helped me out by telling me to return only the info needed instead of the entire object.
     }
+    
+    /// Returns the id and status of the current student's visible requests,
+    /// so the page can refresh status badges without a reload.
+    [HttpGet("mine")]
+    [Authorize(Roles = "Student")]
+    public async Task<IActionResult> Mine()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+        var items = await _context.MaintenanceRequests
+            .Where(r => r.SubmitterId == userId && !r.HiddenBySubmit)
+            .Select(r => new { r.Id, Status = r.Status.ToString() })
+            .ToListAsync();
+
+        return Ok(items);
+    }
 }

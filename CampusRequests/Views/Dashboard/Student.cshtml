@@ -85,7 +85,7 @@ else
                     <td>@request.Room</td>
                     <td>@request.Department?.Name</td>
                     <td>
-                        <span class="status status-@request.Status.ToString().ToLower()">
+                        <span data-request-status="@request.Id" class="status status-@request.Status.ToString().ToLower()">
                             @(request.Status == RequestStatus.InProgress ? "In Progress" : request.Status.ToString())
                         </span>
                     </td>
@@ -95,4 +95,8 @@ else
             </tbody>
         </table>
     </div>
+}
+
+@section Scripts {
+    <script src="~/js/statusPoll.js" asp-append-version="true"></script>
 }

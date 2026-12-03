@@ -16,7 +16,7 @@
     <div class="alert alert-info" role="status">@message</div>
 }
 
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4" data-live-region="stats">
     <div class="col-md-4"><div class="stat-card stat-submitted"><p class="stat-label">Submitted</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.Submitted)</p></div></div>
     <div class="col-md-4"><div class="stat-card stat-inprogress"><p class="stat-label">In Progress</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.InProgress)</p></div></div>
     <div class="col-md-4"><div class="stat-card stat-completed"><p class="stat-label">Completed</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.Completed)</p></div></div>
@@ -55,6 +55,7 @@
     </div>
 </form>
 
+<div data-live-region="table">
 @if (!Model.Any())
 {
     <div class="empty-state text-center p-5">
@@ -125,4 +126,9 @@ else
             </tbody>
         </table>
     </div>
+}
+</div>   @* ◄ added wrapper ends here *@
+
+@section Scripts {   @* ◄ added at the very bottom *@
+    <script src="~/js/liveRefresh.js" asp-append-version="true"></script>
 }
