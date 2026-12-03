@@ -1,0 +1,24 @@
+@model List<CampusRequests.Models.Tag>
+
+<h1>Manage Tags</h1>
+
+<a href="/Dashboard/Admin" class="btn btn-secondary mb-3">Back</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var tag in Model)
+        {
+            <tr>
+                <td>@tag.Id</td>
+                <td>@tag.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

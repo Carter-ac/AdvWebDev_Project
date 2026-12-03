@@ -29,6 +29,28 @@ public class TagsController : ControllerBase
         return Ok(tags);
     }
 
+    //Will only get 1 tag via ID.
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetTag(int id)
+    {
+        var tag = await _context.Tags.FindAsync(id);
+
+        if (tag == null)
+            return NotFound();
+
+        return Ok(tag);
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Create(Tag tag)
+    {
+        _context.Tags.Add(tag);
+        await _context.SaveChangesAsync();
+
+        return Ok(tag);
+    }
+
 
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]

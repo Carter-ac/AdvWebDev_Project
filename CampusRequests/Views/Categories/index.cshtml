@@ -1,0 +1,26 @@
+@model List<CampusRequests.Models.Category>
+
+<h1>Manage Categories</h1>
+
+<a href="/Dashboard/Admin" class="btn btn-secondary mb-3">Back</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.Id</td>
+                <td>@category.Name</td>
+                <td>@category.Department?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -31,6 +31,30 @@ public class CategoriesController : ControllerBase
     }
 
 
+    //Get a category based on the id
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetCategory(int id)
+    {
+        var category = await _context.Categories.FindAsync(id);
+
+        if (category == null)
+            return NotFound();
+
+        return Ok(category);
+    }
+
+    //Allows an admin to create new categories
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Create(Category category)
+    {
+        _context.Categories.Add(category);
+        await _context.SaveChangesAsync();
+
+        return Ok(category);
+    }
+
+
 //Updates the name and department for a category.
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]
