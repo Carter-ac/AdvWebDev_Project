@@ -177,3 +177,42 @@ main > div > .row > .col-md-9 .btn-primary { font-weight: 600; }
 .app-nav .navbar-nav .btn-link.nav-link:focus {
   color: var(--etsu-gold);
 }
+
+/* Dashboard */
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+  gap: 1rem; margin: 1.5rem 0 1.25rem; padding-bottom: .75rem; border-bottom: 3px solid var(--etsu-gold); }
+.page-head h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; color: var(--etsu-navy); margin: 0; }
+.page-head p { margin: .25rem 0 0; color: #444; }
+.page-head-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+.stat-card { background: #fff; border: 1px solid #dde3ec; border-left: 6px solid var(--etsu-navy);
+  border-radius: .5rem; padding: 1rem 1.25rem; box-shadow: 0 2px 8px rgba(4, 30, 66, .06); }
+.stat-card .stat-label { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: #444; }
+.stat-card .stat-num { margin: 0; font-size: 2.25rem; font-weight: 800; line-height: 1.1; color: var(--etsu-navy); }
+.stat-submitted  { border-left-color: #94a3b8; }
+.stat-inprogress { border-left-color: var(--etsu-gold); }
+.stat-completed  { border-left-color: #14532d; }
+
+.filter-card { background: #fff; border: 1px solid #dde3ec; border-top: 4px solid var(--etsu-gold);
+  border-radius: .5rem; padding: 1rem 1rem 1.25rem; margin-left: 0; margin-right: 0; }
+
+.desc-cell { min-width: 14rem; max-width: 26rem; overflow-wrap: anywhere; }
+
+.priority { display: inline-block; min-width: 1.75rem; text-align: center; padding: .15rem .5rem;
+  border-radius: .75rem; font-weight: 700; font-size: .85rem; }
+.priority-low  { background: #e2e8f0; color: #1f2937; }
+.priority-mid  { background: #fff3cd; color: #664d03; }
+.priority-high { background: #fde8e8; color: #8a1c1c; }
+
+.row-actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+.row-actions form { margin: 0; }
+
+.assign-form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.assign-form .form-select { width: auto; min-width: 9rem; }
+
+.role-pill { display: inline-block; padding: .15rem .65rem; border-radius: 1rem; font-size: .8rem;
+  font-weight: 600; margin-right: .25rem; }
+.role-student { background: #e2e8f0; color: #1f2937; }
+.role-staff   { background: var(--etsu-gold); color: var(--etsu-navy); }
+.role-admin   { background: var(--etsu-navy); color: var(--etsu-gold); }
