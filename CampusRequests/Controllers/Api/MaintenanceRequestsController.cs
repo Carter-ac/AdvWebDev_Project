@@ -25,16 +25,6 @@ public class MaintenanceRequestsController : ControllerBase
     [Authorize(Roles = "Student")]
     public async Task<IActionResult> Create(CreateMaintenanceRequest request)
     {
-
-        if (User.Identity?.IsAuthenticated != true)
-        {
-            return Unauthorized();
-        }
-
-        if (User.IsInRole("Staff") || User.IsInRole("Admin"))
-        {
-            return Forbid();
-        }
         
         var category = await _context.Categories.FindAsync(request.CategoryId);
         var building = await _context.Buildings.FirstOrDefaultAsync(b => b.ArcGisBuildingId == request.BuildingId);
@@ -93,4 +83,95 @@ public class MaintenanceRequestsController : ControllerBase
 
         return Ok(items);
     }
+
+    //Owner or admin can update a request
+    [HttpPut("{id}")]
+    [Authorize]
+    public async Task<IActionResult> Update(int id, CreateMaintenanceRequest update)
+    {
+        var request = await _context.MaintenanceRequests.Include(r => r.Tags).FirstOrDefaultAsync(r => r.Id == id);
+        if (request == null) return NotFound();
+
+        if (request.SubmitterId != User.FindFirstValue(ClaimTypes.NameIdentifier)
+            && !User.IsInRole("Admin"))
+            return Forbid();
+
+        var category = await _context.Categories.FindAsync(update.CategoryId);
+        var building = await _context.Buildings.FirstOrDefaultAsync(b => b.ArcGisBuildingId == update.BuildingId);
+        if (category == null || building == null)
+            return BadRequest("Category or building doesn't exist");
+
+        request.Description = update.Description;
+        request.Room = update.Room;
+        request.BuildingId = building.Id;
+        request.CategoryId = category.Id;
+        request.DepartmentId = category.DepartmentId;
+        request.Tags = await _context.Tags.Where(t => update.TagIds.Contains(t.Id)).ToListAsync();
+
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
+
+//Its a delete, admin only
+    [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var request = await _context.MaintenanceRequests.FindAsync(id);
+
+        if (request == null)
+            return NotFound();
+
+        _context.MaintenanceRequests.Remove(request);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+
+
+
+    //Allows staff to claim requests in their department
+
+    [HttpPut("{id}/claim")]
+    [Authorize(Roles = "Staff")]
+    public async Task<IActionResult> Claim(int id)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var staff = await _context.Users.FindAsync(userId);
+
+        var request = await _context.MaintenanceRequests.FindAsync(id);
+
+        if (request == null || request.DepartmentId != staff?.DepartmentId || request.Status != RequestStatus.Submitted)
+        return NotFound();
+
+        request.Status = RequestStatus.InProgress;
+
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+
+//Turns an inprogress to complete / resolves
+    [HttpPut("{id}/resolve")]
+    [Authorize(Roles = "Staff")]
+    public async Task<IActionResult> Resolve(int id)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var staff = await _context.Users.FindAsync(userId);
+
+        var request = await _context.MaintenanceRequests.FindAsync(id);
+
+        if (request == null || request.DepartmentId != staff?.DepartmentId || request.Status != RequestStatus.InProgress)
+        return NotFound();
+
+        request.Status = RequestStatus.Completed;
+        request.DateResolved = DateTime.UtcNow;
+
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
 }

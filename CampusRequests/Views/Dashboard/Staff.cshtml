@@ -103,17 +103,15 @@ else
                         <div class="row-actions">
                             @if (request.Status == RequestStatus.Submitted)
                             {
-                                <form asp-action="Claim" method="post">
-                                    <input type="hidden" name="id" value="@request.Id" />
-                                    <button class="btn btn-gold btn-sm">Claim</button>
-                                </form>
+                                <button type="button" class="btn btn-gold btn-sm" data-claim="@request.Id">
+                                    Claim
+                                </button>
                             }
                             else if (request.Status == RequestStatus.InProgress)
                             {
-                                <form asp-action="Resolve" method="post">
-                                    <input type="hidden" name="id" value="@request.Id" />
-                                    <button class="btn btn-success btn-sm">Resolve</button>
-                                </form>
+                                <button type="button" class="btn btn-success btn-sm" data-resolve="@request.Id">
+                                    Resolve
+                                </button>
                             }
                             else
                             {
@@ -127,8 +125,19 @@ else
         </table>
     </div>
 }
-</div>   @* ◄ added wrapper ends here *@
+</div>   
 
-@section Scripts {   @* ◄ added at the very bottom *@
+@section Scripts {   
     <script src="~/js/liveRefresh.js" asp-append-version="true"></script>
+    <script>
+         document.addEventListener('click', async (e) => {
+            const b = e.target.closest('[data-claim],[data-resolve]');
+            if (!b) return;
+            const id = b.dataset.claim ?? b.dataset.resolve;
+            const action = b.dataset.claim ? 'claim' : 'resolve';
+            const r = await fetch(`/api/requests/${id}/${action}`, { method: 'PUT' });
+            if (r.ok) location.reload(); else alert(await r.text());
+        });
+       
+    </script>
 }
