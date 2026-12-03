@@ -1,9 +1,21 @@
 @model List<CampusRequests.Models.Tag>
 
-<h1>Manage Tags</h1>
+<h1>Tags</h1>
 
 <a href="/Dashboard/Admin" class="btn btn-secondary mb-3">Back</a>
+@if (TempData["Message"] != null)
+{
+    <p>@TempData["Message"]</p>
+}
 
+
+<h3>Add Tag</h3>
+<form method="post" action="/Tags/Create">
+    <input name="Name" placeholder="Tag name" required />
+    <button type="submit">Add</button>
+</form>
+
+<h3>Existing Tags</h3>
 <table class="table">
     <thead>
         <tr>
@@ -14,11 +26,16 @@
 
     <tbody>
         @foreach (var tag in Model)
-        {
-            <tr>
-                <td>@tag.Id</td>
-                <td>@tag.Name</td>
-            </tr>
-        }
+    {
+        <tr>
+            <td>@tag.Name</td>
+            <td>
+                <a href="/Tags/Edit/@tag.Id">Edit</a>
+                <form method="post" action="/Tags/Delete/@tag.Id">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
     </tbody>
 </table>

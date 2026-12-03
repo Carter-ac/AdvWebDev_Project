@@ -3,7 +3,29 @@
 <h1>Manage Categories</h1>
 
 <a href="/Dashboard/Admin" class="btn btn-secondary mb-3">Back</a>
+@if (TempData["Message"] != null)
+{
+    <p>@TempData["Message"]</p>
+}
 
+
+<h3>Add Category</h3>
+<form method="post" action="/Categories/Create">
+    <input name="Name" placeholder="Category name" required />
+
+    <select name="DepartmentId" class="form-select" required>
+        <option value="">Select a department</option>
+
+        @foreach (var department in ViewBag.Departments)
+        {
+            <option value="@department.Id">@department.Name</option>
+        }
+    </select>
+    <button type="submit">Add</button>
+</form>
+
+
+<h3>Existing Categories</h3>
 <table class="table">
     <thead>
         <tr>
@@ -17,9 +39,15 @@
         @foreach (var category in Model)
         {
             <tr>
-                <td>@category.Id</td>
                 <td>@category.Name</td>
                 <td>@category.Department?.Name</td>
+                <td>
+                    <a href="/Categories/Edit/@category.Id">Edit</a>
+
+                    <form method="post" action="/Categories/Delete/@category.Id">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>

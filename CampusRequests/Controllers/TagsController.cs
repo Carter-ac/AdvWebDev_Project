@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using CampusRequests.Data;
 using Microsoft.EntityFrameworkCore;
+using CampusRequests.Models;
 
 namespace CampusRequests.Controllers;
 
@@ -19,5 +20,56 @@ public class TagsController : Controller
     {
         var tags = await _context.Tags.ToListAsync();
         return View(tags);
+    }
+    [HttpPost]
+    public async Task<IActionResult> Create(Tag tag)
+    {
+        _context.Tags.Add(tag);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction("Index");
+    }
+
+    //Opens the page and loads it
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var tag = await _context.Tags.FindAsync(id);
+
+        if (tag == null) return NotFound();
+
+        return View(tag);
+    }
+
+
+    //This one saves the changes
+    [HttpPost]
+    public async Task<IActionResult> Edit(Tag tag)
+    {
+        var existing = await _context.Tags.FindAsync(tag.Id);
+
+        if (existing == null) return NotFound();
+
+        existing.Name = tag.Name;
+
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction("Index");
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var tag = await _context.Tags.FindAsync(id);
+
+        if (tag == null)
+            return NotFound();
+
+        _context.Tags.Remove(tag);
+        await _context.SaveChangesAsync();
+
+        TempData["Message"] = "Tag successfully deleted.";
+
+    return RedirectToAction("Index");
     }
 }
