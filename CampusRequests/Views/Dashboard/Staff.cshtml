@@ -93,7 +93,15 @@ else
                     <td>@request.Building?.Name</td>
                     <td>@request.Room</td>
                     <td>@request.Submitter?.Email</td>
-                    <td><span class="priority @priorityClass" title="Priority @request.Priority of 5">@request.Priority</span></td>
+                    <td>
+                         <select id="priority-@request.Id"onchange="updatePriority(@request.Id)">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <option value="@i" selected="@(request.Priority == i)">@i</option>
+                            }
+                        </select>
+                    </td>
+
                     <td>
                         <span class="status status-@request.Status.ToString().ToLower()">
                             @(request.Status == RequestStatus.InProgress ? "In Progress" : request.Status.ToString())
@@ -138,6 +146,14 @@ else
             const r = await fetch(`/api/requests/${id}/${action}`, { method: 'PUT' });
             if (r.ok) location.reload(); else alert(await r.text());
         });
-       
+        async function updatePriority(id) {
+            const priority = Number(document.getElementById(`priority-${id}`).value);
+
+            const response = await fetch(`/api/requests/${id}/priority`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(priority)});
+
+            if (response.ok) location.reload();
+        }
+
     </script>
+
 }
