@@ -35,10 +35,19 @@
                                 </a>
                             </li>
                         }
-                        
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Requests" asp-action="Index">My Requests</a>
-                        </li>
+                        @if (User.IsInRole("Student") &&
+                             !User.IsInRole("Staff") &&
+                             !User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                    asp-area=""
+                                    asp-controller="Requests"
+                                    asp-action="Index">
+                                     My Requests
+                                </a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
