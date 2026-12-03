@@ -9,24 +9,24 @@
             <h1 id="home-title" class="home-title">Something broken?<br />Pin it on the map.</h1>
             <p class="home-lead">Report maintenance and IT problems by building, and watch them move from submitted to solved.</p>
             <div class="d-flex gap-2 flex-wrap">
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        @if (User.IsInRole("Staff") || User.IsInRole("Admin"))
-        {
-            <a class="btn btn-gold btn-lg" asp-controller="Dashboard" asp-action="Index">Go to Dashboard</a>
-        }
-        else
-        {
-            <a class="btn btn-gold btn-lg" asp-controller="Requests" asp-action="Create">New Request</a>
-            <a class="btn btn-outline-primary btn-lg" asp-controller="Requests" asp-action="Index">My Requests</a>
-        }
-    }
-    else
-    {
-        <a class="btn btn-gold btn-lg" asp-area="Identity" asp-page="/Account/Login">Log in</a>
-        <a class="btn btn-outline-primary btn-lg" asp-area="Identity" asp-page="/Account/Register">Sign up</a>
-    }
-</div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Staff") || User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-gold btn-lg" asp-controller="Dashboard" asp-action="Index">Go to Dashboard</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-gold btn-lg" asp-controller="Requests" asp-action="Create">New Request</a>
+                        <a class="btn btn-outline-primary btn-lg" asp-controller="Requests" asp-action="Index">My Requests</a>
+                    }
+                }
+                else
+                {
+                    <a class="btn btn-gold btn-lg" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+                    <a class="btn btn-outline-primary btn-lg" asp-area="Identity" asp-page="/Account/Register">Sign up</a>
+                }
+            </div>
         </div>
 
         <div class="col-lg-6">

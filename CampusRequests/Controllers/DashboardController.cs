@@ -43,13 +43,13 @@ public class DashboardController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Student()
+    public async Task<IActionResult> Student(RequestStatus? status, string? search)
     {
         var user = await _userManager.GetUserAsync(User);
 
         if (user == null)
             return Challenge();
-        
+
         if (await _userManager.IsInRoleAsync(user, "Admin") ||
             await _userManager.IsInRoleAsync(user, "Staff") ||
             !await _userManager.IsInRoleAsync(user, "Student"))
@@ -57,7 +57,25 @@ public class DashboardController : Controller
             return Forbid();
         }
 
-        return RedirectToAction("Index", "Requests");
+        IQueryable<MaintenanceRequest> requests = _context.MaintenanceRequests
+            .Include(r => r.Building)
+            .Include(r => r.Category)
+            .Include(r => r.Department)
+            .Where(r => r.SubmitterId == user.Id && !r.HiddenBySubmit);
+
+        if (status.HasValue)
+            requests = requests.Where(r => r.Status == status.Value);
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            requests = requests.Where(r =>
+                r.Description.Contains(search) ||
+                (r.Building != null && r.Building.Name.Contains(search)));
+        }
+
+        return View(await requests
+            .OrderByDescending(r => r.DateSubmitted)
+            .ToListAsync());
     }
 
     [HttpGet]

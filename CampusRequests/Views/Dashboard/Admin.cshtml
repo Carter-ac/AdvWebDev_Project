@@ -1,125 +1,81 @@
-
 @model List<CampusRequests.Controllers.DashboardUser>
 
 @{
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<h1>Admin Dashboard</h1>
-<p>Manage campus user accounts.</p>
-
-<div class="row my-4">
-
-    <div class="col-md-4">
-        <div class="card card-body">
-            <h5>Total Users</h5>
-            <h2>@Model.Count</h2>
-        </div>
+<div class="page-head">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage campus user accounts.</p>
     </div>
-
-    <div class="col-md-4">
-        <div class="card card-body">
-            <h5>Students</h5>
-            <h2>
-                @Model.Count(u => u.Roles.Contains("Student")
-                    && !u.Roles.Contains("Admin")
-                    && !u.Roles.Contains("Staff"))
-            </h2>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card card-body">
-            <h5>Staff</h5>
-            <h2>
-                @Model.Count(u => u.Roles.Contains("Staff")
-                    && !u.Roles.Contains("Admin"))
-            </h2>
-        </div>
-    </div>
-
 </div>
 
-<form asp-action="Admin" method="get"
-      class="d-flex gap-2 mb-4">
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card"><p class="stat-label">Total Users</p><p class="stat-num">@Model.Count</p></div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-submitted">
+            <p class="stat-label">Students</p>
+            <p class="stat-num">@Model.Count(u => u.Roles.Contains("Student") && !u.Roles.Contains("Admin") && !u.Roles.Contains("Staff"))</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-inprogress">
+            <p class="stat-label">Staff</p>
+            <p class="stat-num">@Model.Count(u => u.Roles.Contains("Staff") && !u.Roles.Contains("Admin"))</p>
+        </div>
+    </div>
+</div>
 
-    <input name="search"
-           class="form-control"
-           placeholder="Search by email"
-           value="@Context.Request.Query["search"]" />
-
-    <button type="submit" class="btn btn-primary">
-        Search
-    </button>
-
-    <a asp-action="Admin" class="btn btn-secondary">
-        Clear
-    </a>
-
+<form asp-action="Admin" method="get" class="filter-card row g-3 mb-4">
+    <div class="col-md">
+        <label for="search" class="form-label">Search users</label>
+        <input id="search" name="search" class="form-control" placeholder="Search by email"
+               value="@Context.Request.Query["search"]" />
+    </div>
+    <div class="col-md-auto align-self-end d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Admin" class="btn btn-outline-primary">Clear</a>
+    </div>
 </form>
-
-<div class="table-responsive">
-
-    <table class="table table-striped align-middle">
-
-        <thead>
-            <tr>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Department</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            @foreach (var account in Model)
-            {
-                <tr>
-
-                    <td>@account.User.Email</td>
-
-                    <td>
-                        @if (account.Roles.Contains("Admin"))
-                        {
-                            <span>Admin</span>
-                        }
-                        else if (account.Roles.Contains("Staff"))
-                        {
-                            <span>Staff</span>
-                        }
-                        else
-                        {
-                            <span>Student</span>
-                        }
-                    </td>
-
-                    <td>
-                        @(account.User.Department?.Name ?? "None")
-                    </td>
-
-                    <td>
-
-                        <a asp-action="UserProfile"
-                           asp-route-id="@account.User.Id"
-                           class="btn btn-primary btn-sm">
-
-                            View Profile
-
-                        </a>
-
-                    </td>
-
-                </tr>
-            }
-
-        </tbody>
-
-    </table>
-
-</div>
 
 @if (!Model.Any())
 {
-    <p>No users found.</p>
+    <div class="empty-state text-center p-5">
+        <p class="h5 mb-0">No users found.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle req-table">
+            <caption class="visually-hidden">User accounts</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Email</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Department</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var account in Model)
+            {
+                var role = account.Roles.Contains("Admin") ? "Admin"
+                         : account.Roles.Contains("Staff") ? "Staff"
+                         : "Student";
+                <tr>
+                    <th scope="row" class="fw-normal">@account.User.Email</th>
+                    <td><span class="role-pill role-@role.ToLower()">@role</span></td>
+                    <td>@(account.User.Department?.Name ?? "None")</td>
+                    <td class="text-end">
+                        <a asp-action="UserProfile" asp-route-id="@account.User.Id" class="btn btn-primary btn-sm">View Profile</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
 }

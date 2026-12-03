@@ -1,0 +1,98 @@
+@model List<MaintenanceRequest>
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Student Dashboard</h1>
+        <p>The requests you've submitted.</p>
+    </div>
+    <div class="page-head-actions">
+        <a class="btn btn-gold" asp-controller="Requests" asp-action="Create">+ New Request</a>
+        <a class="btn btn-outline-primary" asp-controller="Requests" asp-action="Index">Manage My Requests</a>
+    </div>
+</div>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-info" role="status">@message</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="stat-card stat-submitted"><p class="stat-label">Submitted</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.Submitted)</p></div></div>
+    <div class="col-md-4"><div class="stat-card stat-inprogress"><p class="stat-label">In Progress</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.InProgress)</p></div></div>
+    <div class="col-md-4"><div class="stat-card stat-completed"><p class="stat-label">Completed</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.Completed)</p></div></div>
+</div>
+
+<form asp-action="Student" method="get" class="filter-card row g-3 mb-4">
+    <div class="col-md">
+        <label for="search" class="form-label">Search requests</label>
+        <input id="search" name="search" class="form-control"
+               placeholder="Search description or building"
+               value="@Context.Request.Query["search"]" />
+    </div>
+    <div class="col-md">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select">
+            <option value="">All Statuses</option>
+            @foreach (var status in Enum.GetValues<RequestStatus>())
+            {
+                <option value="@status" selected="@(Context.Request.Query["status"].ToString() == status.ToString())">@status</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-auto align-self-end d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a asp-action="Student" class="btn btn-outline-primary">Clear</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="empty-state text-center p-5">
+        <p class="h5 mb-0">No requests found.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle req-table">
+            <caption class="visually-hidden">Your requests, newest first</caption>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Building</th>
+                    <th scope="col">Room</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var request in Model)
+            {
+                <tr>
+                    <th scope="row">@request.Id</th>
+                    <td>@request.Category?.Name</td>
+                    <td class="desc-cell">
+                        <a asp-controller="Requests" asp-action="Details" asp-route-id="@request.Id">@request.Description</a>
+                    </td>
+                    <td>@request.Building?.Name</td>
+                    <td>@request.Room</td>
+                    <td>@request.Department?.Name</td>
+                    <td>
+                        <span class="status status-@request.Status.ToString().ToLower()">
+                            @(request.Status == RequestStatus.InProgress ? "In Progress" : request.Status.ToString())
+                        </span>
+                    </td>
+                    <td class="text-nowrap">@request.DateSubmitted.ToString("MMM d, yyyy h:mm tt")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
