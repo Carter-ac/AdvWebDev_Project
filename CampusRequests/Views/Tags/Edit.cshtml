@@ -1,0 +1,14 @@
+@model CampusRequests.Models.Tag
+
+<h1>Edit Tag</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <label>Name</label>
+    <input asp-for="Name" required />
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/Tags">Cancel</a>

@@ -1,0 +1,21 @@
+@model CampusRequests.Models.Category
+<h1>Edit Category</h1>
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+    <label>Name</label>
+    <input asp-for="Name" required />
+
+
+    <label>Department</label>
+    <select asp-for="DepartmentId">
+        @foreach (var department in ViewBag.Departments)
+        {
+            <option value="@department.Id">@department.Name</option>
+        }
+    </select>
+
+    <button type="submit">Save</button>
+
+</form>
+<a href="/Categories">Cancel</a>
+"
