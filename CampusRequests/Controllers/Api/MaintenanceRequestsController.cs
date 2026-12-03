@@ -174,4 +174,27 @@ public class MaintenanceRequestsController : ControllerBase
         return NoContent();
     }
 
+    [HttpPut("{id}/priority")]
+    [Authorize(Roles = "Staff")]
+    public async Task<IActionResult> UpdatePriority(int id, [FromBody] int priority)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var staff = await _context.Users.FindAsync(userId);
+        var request = await _context.MaintenanceRequests.FindAsync(id);
+
+        if (request == null)
+            return NotFound();
+
+        if (staff?.DepartmentId != request.DepartmentId)
+            return Forbid();
+
+        if (priority < 1 || priority > 5)
+            return BadRequest("Priority must be between 1 and 5. (1 being lowest, 5 being highest)");
+
+        request.Priority = priority;
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
 }
