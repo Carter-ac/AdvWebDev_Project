@@ -1,0 +1,179 @@
+@model ApplicationUser
+
+@{
+    ViewData["Title"] = "User Profile";
+
+    var roles = ViewBag.Roles as IList<string>
+        ?? new List<string>();
+
+    var departments = ViewBag.Departments as List<Department>
+        ?? new List<Department>();
+
+    var requests = ViewBag.Requests as List<MaintenanceRequest>
+        ?? new List<MaintenanceRequest>();
+}
+
+<a asp-action="Admin"
+   class="btn btn-secondary mb-3">
+
+    Back to Admin Dashboard
+
+</a>
+
+<h1>User Profile</h1>
+
+<div class="card card-body mb-4">
+
+    <h3>@Model.Email</h3>
+
+    <p>
+        <strong>Username:</strong>
+        @Model.UserName
+    </p>
+
+    <p>
+        <strong>Current Role:</strong>
+        @string.Join(", ", roles)
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        @(Model.Department?.Name ?? "None")
+    </p>
+
+</div>
+
+<h3>Account Management</h3>
+
+@if (roles.Contains("Admin"))
+{
+    <div class="alert alert-info">
+        Administrator accounts are protected.
+    </div>
+}
+else
+{
+    <form asp-action="SetRole"
+          method="post"
+          class="card card-body mb-4">
+
+        <input type="hidden"
+               name="id"
+               value="@Model.Id" />
+
+        <div class="mb-3">
+
+            <label>Role</label>
+
+            <select name="role" class="form-select">
+
+                <option value="Student"
+                        selected="@(!roles.Contains("Staff"))">
+                    Student
+                </option>
+
+                <option value="Staff"
+                        selected="@(roles.Contains("Staff"))">
+                    Staff
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Department</label>
+
+            <select name="departmentId"
+                    class="form-select">
+
+                <option value="">No Department</option>
+
+                @foreach (var department in departments)
+                {
+                    <option value="@department.Id"
+                            selected="@(Model.DepartmentId == department.Id)">
+                        @department.Name
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Changes
+        </button>
+
+    </form>
+}
+
+<h3>Request History (@requests.Count)</h3>
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Description</th>
+                <th>Building</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Date Submitted</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var request in requests)
+            {
+                <tr>
+
+                    <td>@request.Id</td>
+                    <td>@request.Description</td>
+                    <td>@request.Building?.Name</td>
+                    <td>@request.Department?.Name</td>
+                    <td>@request.Status</td>
+
+                    <td>
+                        @request.DateSubmitted.ToString("MMM d, yyyy")
+                    </td>
+
+                    <td>
+
+                        <form asp-action="Delete"
+                              method="post"
+                              onsubmit="return confirm('Delete this request permanently?');">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@request.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@if (!requests.Any())
+{
+    <p>This user has not submitted any requests.</p>
+}

@@ -22,56 +22,85 @@ public class DashboardController : Controller
         _userManager = userManager;
     }
 
-    public async Task<IActionResult> Index(
+    public async Task<IActionResult> Index()
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        if (user == null)
+            return Challenge();
+        
+        if (await _userManager.IsInRoleAsync(user, "Admin"))
+        {
+            return RedirectToAction(nameof(Admin));
+        }
+
+        if (await _userManager.IsInRoleAsync(user, "Staff"))
+        {
+            return RedirectToAction(nameof(Staff));
+        }
+
+        return RedirectToAction(nameof(Student));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Student()
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        if (user == null)
+            return Challenge();
+        
+        if (await _userManager.IsInRoleAsync(user, "Admin") ||
+            await _userManager.IsInRoleAsync(user, "Staff") ||
+            !await _userManager.IsInRoleAsync(user, "Student"))
+        {
+            return Forbid();
+        }
+
+        return RedirectToAction("Index", "Requests");
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Staff(
         RequestStatus? status,
-        int? departmentId,
+        int? priority,
         string? search)
     {
         var user = await _userManager.GetUserAsync(User);
 
         if (user == null)
             return Challenge();
+        
+        if (!await _userManager.IsInRoleAsync(user, "Staff") ||
+        await _userManager.IsInRoleAsync(user, "Admin") ||
+        user.DepartmentId == null)
+        {
+            return Forbid();
+        }
 
-        bool isAdmin = await _userManager.IsInRoleAsync(user, "Admin");
-
-        bool isStaff = !isAdmin &&
-            await _userManager.IsInRoleAsync(user, "Staff");
-
-        ViewBag.Mode = isAdmin ? "Admin" :
-                       isStaff ? "Staff" : "Student";
+        var department = await _context.Departments
+            .FindAsync(user.DepartmentId);
+        
+        ViewBag.DepartmentName = department?.Name;
 
         IQueryable<MaintenanceRequest> requests =
             _context.MaintenanceRequests
                 .Include(r => r.Building)
                 .Include(r => r.Category)
+                .Include(r => r.Submitter)
                 .Include(r => r.Department)
-                .Include(r => r.Submitter);
-
-        if (isStaff)
-        {
-            if (user.DepartmentId == null)
-                return Forbid();
-
-            requests = requests.Where(r =>
-                r.DepartmentId == user.DepartmentId);
-        }
-
-        else if (!isAdmin)
-        {
-            requests = requests.Where(r =>
-                r.SubmitterId == user.Id);
-        }
-
-        if (isAdmin && departmentId.HasValue)
-        {
-            requests = requests.Where(r =>
-                r.DepartmentId == departmentId);
-        }
-
+                .Where(r => r.DepartmentId == user.DepartmentId);
+        
         if (status.HasValue)
         {
             requests = requests.Where(r =>
-                r.Status == status);
+                r.Status == status.Value);
+        }
+
+        if (priority.HasValue)
+        {
+            requests = requests.Where(r =>
+                r.Priority == priority.Value);
         }
 
         if (!string.IsNullOrWhiteSpace(search))
@@ -79,17 +108,90 @@ public class DashboardController : Controller
             requests = requests.Where(r =>
                 r.Description.Contains(search) ||
                 (r.Building != null &&
-                 r.Building.Name.Contains(search)));
+                 r.Building.Name.Contains(search)) ||
+                (r.Submitter != null &&
+                 r.Submitter.Email != null &&
+                 r.Submitter.Email.Contains(search)));
         }
-
-        ViewBag.Departments = await _context.Departments
-            .OrderBy(d => d.Name)
-            .ToListAsync();
 
         return View(await requests
             .OrderByDescending(r => r.Priority)
             .ThenByDescending(r => r.DateSubmitted)
             .ToListAsync());
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Admin(string? search)
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        if (user == null)
+            return Challenge();
+        
+        if (!await _userManager.IsInRoleAsync(user, "Admin"))
+            return Forbid();
+        
+        var accounts = _userManager.Users
+            .Include(u => u.Department)
+            .AsQueryable();
+        
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            accounts = accounts.Where(u =>
+                u.Email != null &&
+                u.Email.Contains(search));
+        }
+
+        var users = await accounts
+            .OrderBy(u => u.Email)
+            .ToListAsync();
+        
+        var dashboardUsers = new List<DashboardUser>();
+
+        foreach (var account in users)
+        {
+            dashboardUsers.Add(new DashboardUser(
+                account,
+                await _userManager.GetRolesAsync(account)));
+        }
+
+        return View(dashboardUsers);
+    }
+
+    
+    [HttpGet]
+    public async Task<IActionResult> UserProfile(string id)
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        if (user == null)
+            return Challenge();
+
+        if (!await _userManager.IsInRoleAsync(user, "Admin"))
+            return Forbid();
+
+        var account = await _userManager.Users
+            .Include(u => u.Department)
+            .FirstOrDefaultAsync(u => u.Id == id);
+
+        if (account == null)
+            return NotFound();
+
+        ViewBag.Roles = await _userManager.GetRolesAsync(account);
+
+        ViewBag.Departments = await _context.Departments
+            .OrderBy(d => d.Name)
+            .ToListAsync();
+
+        ViewBag.Requests = await _context.MaintenanceRequests
+            .Include(r => r.Building)
+            .Include(r => r.Category)
+            .Include(r => r.Department)
+            .Where(r => r.SubmitterId == account.Id)
+            .OrderByDescending(r => r.DateSubmitted)
+            .ToListAsync();
+
+        return View(account);
     }
 
     [HttpPost]
@@ -99,6 +201,7 @@ public class DashboardController : Controller
 
         if (user == null ||
             !await _userManager.IsInRoleAsync(user, "Staff") ||
+            await _userManager.IsInRoleAsync(user, "Admin") ||
             user.DepartmentId == null)
         {
             return Forbid();
@@ -115,7 +218,7 @@ public class DashboardController : Controller
             ? "Request is now in progress."
             : "Request unavailable or already started.";
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(Staff));
     }
 
     [HttpPost]
@@ -123,19 +226,18 @@ public class DashboardController : Controller
     {
         var user = await _userManager.GetUserAsync(User);
 
-        if (user == null)
-            return Challenge();
-
-        bool isAdmin = await _userManager.IsInRoleAsync(user, "Admin");
-        bool isStaff = await _userManager.IsInRoleAsync(user, "Staff");
-
-        if (!isAdmin && (!isStaff || user.DepartmentId == null))
+        if (user == null ||
+            !await _userManager.IsInRoleAsync(user, "Staff") ||
+            await _userManager.IsInRoleAsync(user, "Admin") ||
+            user.DepartmentId == null)
+        {
             return Forbid();
+        }
 
         var changed = await _context.MaintenanceRequests
             .Where(r => r.Id == id &&
-                (isAdmin || r.DepartmentId == user.DepartmentId) &&
-                r.Status == RequestStatus.InProgress)
+                   r.DepartmentId == user.DepartmentId &&
+                   r.Status == RequestStatus.InProgress)
             .ExecuteUpdateAsync(s => s
                 .SetProperty(r => r.Status, RequestStatus.Completed)
                 .SetProperty(r => r.DateResolved, (DateTime?)DateTime.UtcNow));
@@ -144,7 +246,7 @@ public class DashboardController : Controller
             ? "Request completed."
             : "Request unavailable or not in progress.";
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(Staff));
     }
 
     [HttpPost]
@@ -154,47 +256,25 @@ public class DashboardController : Controller
 
         if (user == null ||
             !await _userManager.IsInRoleAsync(user, "Admin"))
+        {
             return Forbid();
+        }
 
         var request = await _context.MaintenanceRequests
             .FindAsync(id);
 
         if (request == null)
             return NotFound();
+        
+        var submitterId = request.SubmitterId;
 
         _context.MaintenanceRequests.Remove(request);
 
         await _context.SaveChangesAsync();
 
-        return RedirectToAction(nameof(Index));
-    }
-
-    public async Task<IActionResult> ManageUsers()
-    {
-        var user = await _userManager.GetUserAsync(User);
-
-        if (user == null ||
-            !await _userManager.IsInRoleAsync(user, "Admin"))
-            return Forbid();
-
-        var users = await _userManager.Users
-            .OrderBy(u => u.Email)
-            .ToListAsync();
-
-        var dashboardUsers = new List<DashboardUser>();
-
-        foreach (var account in users)
-        {
-            dashboardUsers.Add(new DashboardUser(
-                account,
-                await _userManager.GetRolesAsync(account)));
-        }
-
-        ViewBag.Departments = await _context.Departments
-            .OrderBy(d => d.Name)
-            .ToListAsync();
-
-        return View(dashboardUsers);
+        return RedirectToAction(
+            nameof(UserProfile),
+            new { id = submitterId });
     }
 
     [HttpPost]
@@ -262,7 +342,9 @@ public class DashboardController : Controller
 
         await transaction.CommitAsync();
 
-        return RedirectToAction(nameof(ManageUsers));
+        return RedirectToAction(
+            nameof(UserProfile),
+            new { id });
     }
 }
 

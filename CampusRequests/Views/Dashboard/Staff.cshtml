@@ -1,0 +1,200 @@
+
+@model List<MaintenanceRequest>
+
+@{
+    ViewData["Title"] = "Staff Dashboard";
+}
+
+<h1>Staff Dashboard</h1>
+<h5>Department: @ViewBag.DepartmentName</h5>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-info">
+        @message
+    </div>
+}
+
+<div class="row my-4">
+
+    <div class="col-md-4">
+        <div class="card card-body">
+            <h5>Submitted</h5>
+            <h2>
+                @Model.Count(r => r.Status == RequestStatus.Submitted)
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-body">
+            <h5>In Progress</h5>
+            <h2>
+                @Model.Count(r => r.Status == RequestStatus.InProgress)
+            </h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-body">
+            <h5>Completed</h5>
+            <h2>
+                @Model.Count(r => r.Status == RequestStatus.Completed)
+            </h2>
+        </div>
+    </div>
+
+</div>
+
+<form asp-action="Staff" method="get"
+      class="row g-2 mb-4">
+
+    <div class="col-md">
+        <label>Search</label>
+
+        <input name="search"
+               class="form-control"
+               placeholder="Description, building, or email"
+               value="@Context.Request.Query["search"]" />
+    </div>
+
+    <div class="col-md">
+        <label>Status</label>
+
+        <select name="status" class="form-select">
+
+            <option value="">All Statuses</option>
+
+            @foreach (var status in Enum.GetValues<RequestStatus>())
+            {
+                <option value="@status"
+                        selected="@(Context.Request.Query["status"].ToString() == status.ToString())">
+                    @status
+                </option>
+            }
+
+        </select>
+    </div>
+
+    <div class="col-md">
+        <label>Priority</label>
+
+        <select name="priority" class="form-select">
+
+            <option value="">All Priorities</option>
+
+            @for (int i = 1; i <= 5; i++)
+            {
+                <option value="@i"
+                        selected="@(Context.Request.Query["priority"].ToString() == i.ToString())">
+                    @i
+                </option>
+            }
+
+        </select>
+    </div>
+
+    <div class="col-auto align-self-end">
+
+        <button type="submit" class="btn btn-primary">
+            Filter
+        </button>
+
+        <a asp-action="Staff" class="btn btn-secondary">
+            Clear
+        </a>
+
+    </div>
+
+</form>
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Building</th>
+                <th>Room</th>
+                <th>Submitted By</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var request in Model)
+            {
+                <tr>
+
+                    <td>@request.Id</td>
+                    <td>@request.Description</td>
+                    <td>@request.Category?.Name</td>
+                    <td>@request.Building?.Name</td>
+                    <td>@request.Room</td>
+                    <td>@request.Submitter?.Email</td>
+                    <td>@request.Priority</td>
+
+                    <td>
+                        <span class="status status-@request.Status.ToString().ToLower()">
+                            @request.Status
+                        </span>
+                    </td>
+
+                    <td>
+
+                        @if (request.Status == RequestStatus.Submitted)
+                        {
+                            <form asp-action="Claim" method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@request.Id" />
+
+                                <button class="btn btn-primary btn-sm">
+                                    Claim
+                                </button>
+
+                            </form>
+                        }
+
+                        else if (request.Status == RequestStatus.InProgress)
+                        {
+                            <form asp-action="Resolve" method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@request.Id" />
+
+                                <button class="btn btn-success btn-sm">
+                                    Resolve
+                                </button>
+
+                            </form>
+                        }
+
+                        else
+                        {
+                            <span>Completed</span>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@if (!Model.Any())
+{
+    <p>No requests found.</p>
+}
