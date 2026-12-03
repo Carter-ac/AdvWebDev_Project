@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using CampusRequests.Data;
 using CampusRequests.Models;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,7 @@ public class MaintenanceRequestsController : ControllerBase
 
     
     [HttpPost]
+    [Authorize(Roles = "Student")]
     public async Task<IActionResult> Create(CreateMaintenanceRequest request)
     {
 
@@ -28,6 +30,12 @@ public class MaintenanceRequestsController : ControllerBase
         {
             return Unauthorized();
         }
+
+        if (User.IsInRole("Staff") || User.IsInRole("Admin"))
+        {
+            return Forbid();
+        }
+        
         var category = await _context.Categories.FindAsync(request.CategoryId);
         var building = await _context.Buildings.FirstOrDefaultAsync(b => b.ArcGisBuildingId == request.BuildingId);
 
