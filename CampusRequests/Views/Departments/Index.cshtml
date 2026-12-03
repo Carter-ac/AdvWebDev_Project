@@ -1,0 +1,117 @@
+@model List<CampusRequests.Models.Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Departments</h1>
+        <p>Departments receive the requests for their categories.</p>
+    </div>
+    <div class="page-head-actions">
+        <a asp-controller="Dashboard" asp-action="Admin" class="btn btn-outline-primary">&larr; Back to Admin Dashboard</a>
+    </div>
+</div>
+
+<div id="deptMessage" class="alert alert-warning" role="alert" hidden></div>
+
+<form id="addDeptForm" class="filter-card row g-3 mb-4">
+    <div class="col-md">
+        <label for="newDeptName" class="form-label">New department</label>
+        <input id="newDeptName" class="form-control" maxlength="50" placeholder="Department name" required />
+    </div>
+    <div class="col-md-auto align-self-end">
+        <button type="submit" class="btn btn-gold">Add</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table align-middle req-table">
+        <caption class="visually-hidden">Departments</caption>
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Categories</th>
+                <th scope="col">Staff</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var d in Model)
+        {
+            <tr data-dept="@d.Id">
+                <th scope="row" class="dept-name">@d.Name</th>
+                <td>@d.Categories.Count</td>
+                <td>@d.Staff.Count</td>
+                <td>
+                    <div class="row-actions">
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-edit="@d.Id">Edit</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-delete="@d.Id"
+                        data-confirm="Delete this department?" data-confirm-title="Delete department">Delete</button>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        /** Department admin: all changes go through /api/departments. */
+        const message = document.getElementById('deptMessage');
+
+        function showError(text) { message.textContent = text; message.hidden = false; }
+
+        /** Sends a request and reloads on success, or shows the server's message. */
+        async function send(url, method, body) {
+            const r = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: body ? JSON.stringify(body) : undefined
+            });
+            if (r.ok) { location.reload(); return; }
+            const text = await r.text();
+            showError(text && text.length < 200 ? text : 'That did not work. Please try again.');
+        }
+
+        document.getElementById('addDeptForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            send('/api/departments', 'POST', { name: document.getElementById('newDeptName').value });
+        });
+
+        document.addEventListener('click', async (e) => {
+            const del = e.target.closest('[data-delete]');
+            if (del) {
+                send(`/api/departments/${del.dataset.delete}`, 'DELETE');
+                return;
+            }
+
+            const edit = e.target.closest('[data-edit]');
+            if (!edit) return;
+
+            const row = edit.closest('tr');
+            const nameCell = row.querySelector('.dept-name');
+            const original = nameCell.textContent.trim();
+            const actions = row.querySelector('.row-actions');
+            const before = actions.innerHTML;
+
+            nameCell.innerHTML = '<input class="form-control form-control-sm" maxlength="50" aria-label="Department name" />';
+            const input = nameCell.querySelector('input');
+            input.value = original;
+            input.focus();
+
+            actions.innerHTML = '<button type="button" class="btn btn-sm btn-primary" data-save>Save</button>' +
+                                '<button type="button" class="btn btn-sm btn-outline-secondary" data-cancel>Cancel</button>';
+
+            actions.querySelector('[data-cancel]').addEventListener('click', () => {
+                nameCell.textContent = original;
+                actions.innerHTML = before;
+            });
+            actions.querySelector('[data-save]').addEventListener('click', () => {
+                if (input.value.trim()) send(`/api/departments/${row.dataset.dept}`, 'PUT', { name: input.value });
+            });
+        });
+    </script>
+}

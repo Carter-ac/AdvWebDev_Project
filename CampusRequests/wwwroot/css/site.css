@@ -216,3 +216,5 @@ main > div > .row > .col-md-9 .btn-primary { font-weight: 600; }
 .role-student { background: #e2e8f0; color: #1f2937; }
 .role-staff   { background: var(--etsu-gold); color: var(--etsu-navy); }
 .role-admin   { background: var(--etsu-navy); color: var(--etsu-gold); }
+
+.note-actions { display: flex; gap: .35rem; margin-top: .5rem; }

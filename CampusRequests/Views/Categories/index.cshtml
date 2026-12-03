@@ -26,29 +26,32 @@
 
 
 <h3>Existing Categories</h3>
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Department</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        @foreach (var category in Model)
-        {
+<div class="table-responsive">
+    <table class="table align-middle req-table">
+        <thead>
             <tr>
-                <td>@category.Name</td>
-                <td>@category.Department?.Name</td>
-                <td>
-                    <a href="/Categories/Edit/@category.Id">Edit</a>
-
-                    <form method="post" action="/Categories/Delete/@category.Id">
-                        <button type="submit">Delete</button>
-                    </form>
-                </td>
+                <th scope="col">Name</th>
+                <th scope="col">Department</th>
+                <th scope="col">Actions</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <th scope="row" class="fw-normal">@category.Name</th>
+                    <td>@category.Department?.Name</td>
+                    <td>
+                        <div class="row-actions">
+                            <a href="/Categories/Edit/@category.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form method="post" action="/Categories/Delete/@category.Id"
+                                data-confirm="Delete this category?" data-confirm-title="Delete category">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

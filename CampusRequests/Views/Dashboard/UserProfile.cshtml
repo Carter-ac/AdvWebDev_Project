@@ -115,7 +115,8 @@ else
                     </td>
                     <td class="text-nowrap">@request.DateSubmitted.ToString("MMM d, yyyy")</td>
                     <td class="text-end">
-                        <button type="button" class="btn btn-outline-danger btn-sm" data-delete-request="@request.Id">Delete</button>
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-delete-request="@request.Id"
+                        data-confirm="Delete this request permanently?" data-confirm-title="Delete request">Delete</button>
                     </td>
                 </tr>
             }
@@ -127,7 +128,6 @@ else
 @section Scripts {
     <script>
         document.querySelectorAll('[data-delete-request]').forEach(b => b.addEventListener('click', async () => {
-            if (!confirm('Delete this request permanently?')) return;
             const r = await fetch(`/api/requests/${b.dataset.deleteRequest}`, { method: 'DELETE' });
             if (r.ok) location.reload(); else alert('Couldnt delete');
         }));

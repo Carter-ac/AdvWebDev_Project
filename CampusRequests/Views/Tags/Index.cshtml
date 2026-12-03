@@ -16,26 +16,30 @@
 </form>
 
 <h3>Existing Tags</h3>
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        @foreach (var tag in Model)
-    {
-        <tr>
-            <td>@tag.Name</td>
-            <td>
-                <a href="/Tags/Edit/@tag.Id">Edit</a>
-                <form method="post" action="/Tags/Delete/@tag.Id">
-                    <button type="submit">Delete</button>
-                </form>
-            </td>
-        </tr>
-    }
-    </tbody>
-</table>
+<div class="table-responsive">
+    <table class="table align-middle req-table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tag in Model)
+            {
+                <tr>
+                    <th scope="row" class="fw-normal">@tag.Name</th>
+                    <td>
+                        <div class="row-actions">
+                            <a href="/Tags/Edit/@tag.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form method="post" action="/Tags/Delete/@tag.Id"
+                                data-confirm="Delete this tag?" data-confirm-title="Delete tag">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
