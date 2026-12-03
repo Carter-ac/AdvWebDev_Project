@@ -1,0 +1,134 @@
+@model List<MaintenanceRequest>
+
+@{
+    ViewData["Title"] = "Staff Dashboard";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Staff Dashboard</h1>
+        <p>Department: <strong>@ViewBag.DepartmentName</strong></p>
+    </div>
+</div>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-info" role="status">@message</div>
+}
+
+<div class="row g-3 mb-4" data-live-region="stats">
+    <div class="col-md-4"><div class="stat-card stat-submitted"><p class="stat-label">Submitted</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.Submitted)</p></div></div>
+    <div class="col-md-4"><div class="stat-card stat-inprogress"><p class="stat-label">In Progress</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.InProgress)</p></div></div>
+    <div class="col-md-4"><div class="stat-card stat-completed"><p class="stat-label">Completed</p><p class="stat-num">@Model.Count(r => r.Status == RequestStatus.Completed)</p></div></div>
+</div>
+
+<form asp-action="Staff" method="get" class="filter-card row g-3 mb-4">
+    <div class="col-md">
+        <label for="search" class="form-label">Search</label>
+        <input id="search" name="search" class="form-control"
+               placeholder="Description, building, or email"
+               value="@Context.Request.Query["search"]" />
+    </div>
+    <div class="col-md">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select">
+            <option value="">All Statuses</option>
+            @foreach (var status in Enum.GetValues<RequestStatus>())
+            {
+                <option value="@status" selected="@(Context.Request.Query["status"].ToString() == status.ToString())">@status</option>
+            }
+        </select>
+    </div>
+    <div class="col-md">
+        <label for="priority" class="form-label">Priority</label>
+        <select id="priority" name="priority" class="form-select">
+            <option value="">All Priorities</option>
+            @for (int i = 1; i <= 5; i++)
+            {
+                <option value="@i" selected="@(Context.Request.Query["priority"].ToString() == i.ToString())">@i</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-auto align-self-end d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a asp-action="Staff" class="btn btn-outline-primary">Clear</a>
+    </div>
+</form>
+
+<div data-live-region="table">
+@if (!Model.Any())
+{
+    <div class="empty-state text-center p-5">
+        <p class="h5 mb-0">No requests found.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle req-table">
+            <caption class="visually-hidden">Department requests, highest priority first</caption>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Building</th>
+                    <th scope="col">Room</th>
+                    <th scope="col">Submitted By</th>
+                    <th scope="col">Priority</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var request in Model)
+            {
+                var priorityClass = request.Priority >= 4 ? "priority-high"
+                                  : request.Priority == 3 ? "priority-mid"
+                                  : "priority-low";
+                <tr>
+                    <th scope="row">@request.Id</th>
+                    <td class="desc-cell">@request.Description</td>
+                    <td>@request.Category?.Name</td>
+                    <td>@request.Building?.Name</td>
+                    <td>@request.Room</td>
+                    <td>@request.Submitter?.Email</td>
+                    <td><span class="priority @priorityClass" title="Priority @request.Priority of 5">@request.Priority</span></td>
+                    <td>
+                        <span class="status status-@request.Status.ToString().ToLower()">
+                            @(request.Status == RequestStatus.InProgress ? "In Progress" : request.Status.ToString())
+                        </span>
+                    </td>
+                    <td>
+                        <div class="row-actions">
+                            @if (request.Status == RequestStatus.Submitted)
+                            {
+                                <form asp-action="Claim" method="post">
+                                    <input type="hidden" name="id" value="@request.Id" />
+                                    <button class="btn btn-gold btn-sm">Claim</button>
+                                </form>
+                            }
+                            else if (request.Status == RequestStatus.InProgress)
+                            {
+                                <form asp-action="Resolve" method="post">
+                                    <input type="hidden" name="id" value="@request.Id" />
+                                    <button class="btn btn-success btn-sm">Resolve</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Completed</span>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+</div>   @* ◄ added wrapper ends here *@
+
+@section Scripts {   @* ◄ added at the very bottom *@
+    <script src="~/js/liveRefresh.js" asp-append-version="true"></script>
+}

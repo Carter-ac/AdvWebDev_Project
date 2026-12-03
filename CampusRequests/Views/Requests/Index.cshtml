@@ -48,7 +48,11 @@ else
                     </td>
                     <td>@r.Category?.Name</td>
                     <td>@r.Building?.Name</td>
-                    <td><span class="status status-@r.Status.ToString().ToLower()">@r.Status</span></td>
+                    <td>
+                        <span data-request-status="@r.Id" class="status status-@r.Status.ToString().ToLower()">
+                            @(r.Status == RequestStatus.InProgress ? "In Progress" : r.Status.ToString())
+                        </span>
+                    </td>
                     <td>@r.DateSubmitted.ToString("MMM d, yyyy")</td>
                     <td class="text-end">
                         @if (r.Status == CampusRequests.Models.RequestStatus.Completed)
@@ -64,4 +68,8 @@ else
             </tbody>
         </table>
     </div>
+}
+
+@section Scripts {
+    <script src="~/js/statusPoll.js" asp-append-version="true"></script>
 }

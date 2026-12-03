@@ -1,0 +1,129 @@
+@model ApplicationUser
+
+@{
+    ViewData["Title"] = "User Profile";
+
+    var roles = ViewBag.Roles as IList<string> ?? new List<string>();
+    var departments = ViewBag.Departments as List<Department> ?? new List<Department>();
+    var requests = ViewBag.Requests as List<MaintenanceRequest> ?? new List<MaintenanceRequest>();
+}
+
+<div class="page-head">
+    <div>
+        <h1>User Profile</h1>
+        <p>@Model.Email</p>
+    </div>
+    <div class="page-head-actions">
+        <a asp-action="Admin" class="btn btn-outline-primary">&larr; Back to Admin Dashboard</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-5">
+        <div class="detail-card p-4 h-100">
+            <h2 class="h6 text-uppercase">Account</h2>
+            <dl class="mb-0">
+                <dt>Email</dt><dd>@Model.Email</dd>
+                <dt>Username</dt><dd>@Model.UserName</dd>
+                <dt>Current role</dt>
+                <dd>
+                    @foreach (var role in roles)
+                    {
+                        <span class="role-pill role-@role.ToLower()">@role</span>
+                    }
+                </dd>
+                <dt>Department</dt><dd>@(Model.Department?.Name ?? "None")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="detail-card p-4 h-100">
+            <h2 class="h6 text-uppercase">Account management</h2>
+
+            @if (roles.Contains("Admin"))
+            {
+                <div class="alert alert-info mb-0" role="status">Administrator accounts are protected.</div>
+            }
+            else
+            {
+                <form asp-action="SetRole" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role</label>
+                        <select id="role" name="role" class="form-select">
+                            <option value="Student" selected="@(!roles.Contains("Staff"))">Student</option>
+                            <option value="Staff" selected="@(roles.Contains("Staff"))">Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="departmentId" class="form-label">Department</label>
+                        <select id="departmentId" name="departmentId" class="form-select">
+                            <option value="">No Department</option>
+                            @foreach (var department in departments)
+                            {
+                                <option value="@department.Id" selected="@(Model.DepartmentId == department.Id)">@department.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold">Save Changes</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Request history (@requests.Count)</h2>
+
+@if (!requests.Any())
+{
+    <div class="empty-state text-center p-5">
+        <p class="h5 mb-0">This user has not submitted any requests.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle req-table">
+            <caption class="visually-hidden">Requests submitted by this user</caption>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Building</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Submitted</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var request in requests)
+            {
+                <tr>
+                    <th scope="row">@request.Id</th>
+                    <td class="desc-cell">@request.Description</td>
+                    <td>@request.Building?.Name</td>
+                    <td>@request.Department?.Name</td>
+                    <td>
+                        <span class="status status-@request.Status.ToString().ToLower()">
+                            @(request.Status == RequestStatus.InProgress ? "In Progress" : request.Status.ToString())
+                        </span>
+                    </td>
+                    <td class="text-nowrap">@request.DateSubmitted.ToString("MMM d, yyyy")</td>
+                    <td class="text-end">
+                        <form asp-action="Delete" method="post"
+                              onsubmit="return confirm('Delete this request permanently?');">
+                            <input type="hidden" name="id" value="@request.Id" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
