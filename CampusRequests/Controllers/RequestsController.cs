@@ -9,7 +9,7 @@ namespace CampusRequests.Controllers;
 
 /// Student-facing pages: create a request, list your own requests,
 /// view details, add notes, and hide completed requests.
-[Authorize(Roles = "Student")]
+[Authorize]
 public class RequestsController(ApplicationDbContext db) : Controller
 {
     /// Shows the request form.
@@ -91,17 +91,5 @@ public class RequestsController(ApplicationDbContext db) : Controller
         request.HiddenBySubmit = true;
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
-    }
-
-    public override void OnActionExecuting(
-    Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext context)
-    {
-        if (User.IsInRole("Staff") || User.IsInRole("Admin"))
-        {
-            context.Result = Forbid();
-            return;
-        }
-
-        base.OnActionExecuting(context);
     }
 }
