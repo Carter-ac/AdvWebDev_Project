@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using CampusRequests.Data;
+using Microsoft.AspNetCore.Authorization;
+using CampusRequests.Models;
 
 namespace CampusRequests.Controllers.Api;
 [ApiController]
@@ -25,5 +27,28 @@ public class TagsController : ControllerBase
             .ToListAsync();
 
         return Ok(tags);
+    }
+
+
+    [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Update(int id, Tag tag)
+    {
+        var existing = await _context.Tags.FindAsync(id);
+        if (existing == null) return NotFound();
+        existing.Name = tag.Name;
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var tag = await _context.Tags.FindAsync(id);
+        if (tag == null) return NotFound();
+        _context.Tags.Remove(tag);
+        await _context.SaveChangesAsync();
+        return NoContent();
     }
 }

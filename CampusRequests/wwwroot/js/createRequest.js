@@ -117,6 +117,13 @@ function showBuildingResults() {
 buildingSearch.addEventListener('input', showBuildingResults);
 buildingSearch.addEventListener('focus', showBuildingResults);
 
+//The list would never close once clicked on, this should watch and make sure it closes if you click off it if since it blocks the map
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('#buildingSearch') && !event.target.closest('#buildingResults')) {
+        buildingResults.style.display = 'none';
+    }
+});
+
 
 //Test to load the buildings, kinda self explanatory
 loadBuildings().then(data => {

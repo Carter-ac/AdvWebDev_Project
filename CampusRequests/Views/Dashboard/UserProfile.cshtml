@@ -69,7 +69,7 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="btn btn-gold">Save Changes</button>
+                    <button type="button" id="saveRole" class="btn btn-gold">Save Changes</button>
                 </form>
             }
         </div>
@@ -115,15 +115,33 @@ else
                     </td>
                     <td class="text-nowrap">@request.DateSubmitted.ToString("MMM d, yyyy")</td>
                     <td class="text-end">
-                        <form asp-action="Delete" method="post"
-                              onsubmit="return confirm('Delete this request permanently?');">
-                            <input type="hidden" name="id" value="@request.Id" />
-                            <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
-                        </form>
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-delete-request="@request.Id">Delete</button>
                     </td>
                 </tr>
             }
             </tbody>
         </table>
     </div>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-delete-request]').forEach(b => b.addEventListener('click', async () => {
+            if (!confirm('Delete this request permanently?')) return;
+            const r = await fetch(`/api/requests/${b.dataset.deleteRequest}`, { method: 'DELETE' });
+            if (r.ok) location.reload(); else alert('Couldnt delete');
+        }));
+
+        document.querySelector('#saveRole')?.addEventListener('click', async () => {
+            const r = await fetch(`/api/users/${document.querySelector('input[name="id"]').value}/role`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    role: document.querySelector('#role').value,
+                    departmentId: Number(document.querySelector('#departmentId').value) || null
+                })
+            });
+            if (r.ok) location.reload(); else alert(await r.text());
+        });
+    </script>
 }

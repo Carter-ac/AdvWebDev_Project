@@ -57,8 +57,7 @@ else
                     <td class="text-end">
                         @if (r.Status == CampusRequests.Models.RequestStatus.Completed)
                         {
-                            <form asp-action="Hide" asp-route-id="@r.Id" method="post"
-                                  onsubmit="return confirm('Hide this completed request?');">
+                            <form asp-action="Hide" asp-route-id="@r.Id" method="post">
                                 <button type="submit" class="btn btn-sm btn-outline-primary">Hide</button>
                             </form>
                         }
