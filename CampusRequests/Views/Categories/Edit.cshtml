@@ -1,21 +1,42 @@
 @model CampusRequests.Models.Category
-<h1>Edit Category</h1>
-<form method="post">
-    <input type="hidden" asp-for="Id" />
-    <label>Name</label>
-    <input asp-for="Name" required />
 
+@{
+    ViewData["Title"] = "Edit Category";
+}
 
-    <label>Department</label>
-    <select asp-for="DepartmentId">
-        @foreach (var department in ViewBag.Departments)
-        {
-            <option value="@department.Id">@department.Name</option>
-        }
-    </select>
+<div class="page-head mt-3">
+    <div>
+        <h1>Edit Category</h1>
+        <p>Change the category name or the department that handles it.</p>
+    </div>
+</div>
 
-    <button type="submit">Save</button>
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="detail-card p-4">
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
 
-</form>
-<a href="/Categories">Cancel</a>
-"
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Name</label>
+                    <input asp-for="Name" class="form-control" maxlength="40" required />
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="DepartmentId" class="form-label">Department</label>
+                    <select asp-for="DepartmentId" class="form-select" required>
+                        @foreach (var department in ViewBag.Departments)
+                        {
+                            <option value="@department.Id">@department.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-gold">Save changes</button>
+                    <a href="/Categories" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

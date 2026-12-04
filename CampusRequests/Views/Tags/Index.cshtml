@@ -1,8 +1,14 @@
 @model List<CampusRequests.Models.Tag>
 
-<h1>Tags</h1>
-
-<a href="/Dashboard/Admin" class="btn btn-secondary mb-3">Back</a>
+<div class="page-head mt-3">
+    <div>
+        <h1>Manage Tags</h1>
+        <p>Tags let students label what kind of problem they are reporting.</p>
+    </div>
+    <a href="/Dashboard/Admin" class="btn btn-outline-primary">
+        <span aria-hidden="true">&larr;</span> Back to Admin Dashboard
+    </a>
+</div>
 @if (TempData["Message"] != null)
 {
     <p>@TempData["Message"]</p>
@@ -10,9 +16,14 @@
 
 
 <h3>Add Tag</h3>
-<form method="post" action="/Tags/Create">
-    <input name="Name" placeholder="Tag name" required />
-    <button type="submit">Add</button>
+<form method="post" action="/Tags/Create" class="row g-2 align-items-end mb-4">
+    <div class="col-md-8">
+        <label for="newTagName" class="form-label">Name</label>
+        <input id="newTagName" name="Name" class="form-control" placeholder="Tag name" required />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-gold w-100">Add</button>
+    </div>
 </form>
 
 <h3>Existing Tags</h3>

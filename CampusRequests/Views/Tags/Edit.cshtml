@@ -1,14 +1,32 @@
 @model CampusRequests.Models.Tag
 
-<h1>Edit Tag</h1>
+@{
+    ViewData["Title"] = "Edit Tag";
+}
 
-<form method="post">
-    <input type="hidden" asp-for="Id" />
+<div class="page-head mt-3">
+    <div>
+        <h1>Edit Tag</h1>
+        <p>Rename this tag. Requests that use it keep it.</p>
+    </div>
+</div>
 
-    <label>Name</label>
-    <input asp-for="Name" required />
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="detail-card p-4">
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
 
-    <button type="submit">Save</button>
-</form>
+                <div class="mb-4">
+                    <label asp-for="Name" class="form-label">Name</label>
+                    <input asp-for="Name" class="form-control" required />
+                </div>
 
-<a href="/Tags">Cancel</a>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-gold">Save changes</button>
+                    <a href="/Tags" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
