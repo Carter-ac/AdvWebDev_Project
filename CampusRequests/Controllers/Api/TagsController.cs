@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using CampusRequests.Models;
 
 namespace CampusRequests.Controllers.Api;
+/// <summary>REST API for tags. Reads are open; writes are Admin only.</summary>
 [ApiController]
 [Route("api/[controller]")]
 public class TagsController : ControllerBase
@@ -15,7 +16,7 @@ public class TagsController : ControllerBase
         _context = context;
     }
 
-
+    /// <summary>Lists all tags.</summary>
     [HttpGet]
     public async Task<IActionResult> GetTags()
     {
@@ -29,7 +30,7 @@ public class TagsController : ControllerBase
         return Ok(tags);
     }
 
-    //Will only get 1 tag via ID.
+    /// <summary>Gets one tag by id.</summary>
     [HttpGet("{id}")]
     public async Task<IActionResult> GetTag(int id)
     {
@@ -41,6 +42,7 @@ public class TagsController : ControllerBase
         return Ok(tag);
     }
 
+    /// <summary>Creates a tag.</summary>
     [HttpPost]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create(Tag tag)
@@ -51,7 +53,7 @@ public class TagsController : ControllerBase
         return Ok(tag);
     }
 
-
+    /// <summary>Updates a tag.</summary>
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(int id, Tag tag)
@@ -63,6 +65,7 @@ public class TagsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Deletes a tag.</summary>
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)

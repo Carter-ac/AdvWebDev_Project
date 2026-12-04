@@ -96,14 +96,9 @@
 
                 <summary>Edit resolution note</summary>
 
-                <form asp-action="EditResolutionNote"
-                      asp-route-id="@Model.Id"
-                      method="post"
-                      class="mt-2">
-
-                    <input type="hidden"
-                           name="noteId"
-                           value="@n.Id" />
+                <form data-note-api="edit"
+                    data-note-id="@n.Id"
+                    class="mt-2">
 
                     <label for="resolution-@n.Id"
                            class="form-label">
@@ -126,15 +121,10 @@
 
             </details>
 
-            <form asp-action="DeleteResolutionNote"
-                  asp-route-id="@Model.Id"
-                  method="post"
-                  class="mt-2"
-                  onsubmit="return confirm('Delete this resolution note? The request will stay completed.');">
-
-                <input type="hidden"
-                       name="noteId"
-                       value="@n.Id" />
+            <form data-note-api="delete"
+                  data-note-id="@n.Id"
+                  data-note-confirm="Delete this resolution note? The request will stay completed."
+                  class="mt-2">
 
                 <button type="submit"
                         class="btn btn-outline-danger btn-sm">
@@ -150,12 +140,9 @@
 @if (Model.Status == RequestStatus.InProgress ||
      Model.Status == RequestStatus.Completed)
 {
-    <form asp-action="@(Model.Status == RequestStatus.InProgress
-                          ? "ResolveWithNote"
-                          : "AddResolutionNote")"
-          asp-route-id="@Model.Id"
-          method="post"
-          class="mt-4">
+    <form data-note-api="@(Model.Status == RequestStatus.InProgress ? "resolve" : "create")"
+        data-request-id="@Model.Id"
+        class="mt-4">
 
         <label for="resolutionText" class="form-label">
             Resolution note — describe what was fixed
@@ -178,4 +165,8 @@
         </button>
 
     </form>
+}
+
+@section Scripts {
+    <script src="~/js/notes.js" asp-append-version="true"></script>
 }

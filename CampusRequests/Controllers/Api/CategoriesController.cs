@@ -6,9 +6,9 @@ using CampusRequests.Models;
 
 namespace CampusRequests.Controllers.Api;
 
+/// <summary>REST API for categories. Reads are open; writes are Admin only.</summary>
 [ApiController]
 [Route("api/[controller]")]
-
 public class CategoriesController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
@@ -17,6 +17,8 @@ public class CategoriesController : ControllerBase
     {
         _context = context;
     }
+
+    /// <summary>Lists all categories.</summary>
     [HttpGet]
     public async Task<IActionResult> GetCategories()
     {
@@ -31,7 +33,7 @@ public class CategoriesController : ControllerBase
     }
 
 
-    //Get a category based on the id
+    /// <summary>Gets one category by id.</summary>
     [HttpGet("{id}")]
     public async Task<IActionResult> GetCategory(int id)
     {
@@ -43,7 +45,7 @@ public class CategoriesController : ControllerBase
         return Ok(category);
     }
 
-    //Allows an admin to create new categories
+    /// <summary>Creates a category.</summary>
     [HttpPost]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create(Category category)
@@ -55,7 +57,7 @@ public class CategoriesController : ControllerBase
     }
 
 
-//Updates the name and department for a category.
+    /// <summary>Updates a category.</summary> 
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(int id, Category category)
@@ -68,8 +70,7 @@ public class CategoriesController : ControllerBase
         return NoContent();
     }
 
-
-//Only admin can delete it, unless its being used by a request in which case it has to be completed/deleted first
+    /// <summary>Deletes a category.</summary>
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
