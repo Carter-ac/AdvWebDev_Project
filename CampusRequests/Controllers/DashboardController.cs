@@ -7,6 +7,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CampusRequests.Controllers;
 
+/// <summary>
+/// Role-based dashboards. Students see their own requests, staff see their
+/// department's requests, and admins manage users. Notes and resolving are
+/// handled by the REST API (api/notes and api/requests/{id}/resolve).
+/// </summary>
 [Authorize]
 [AutoValidateAntiforgeryToken]
 public class DashboardController : Controller
@@ -22,6 +27,7 @@ public class DashboardController : Controller
         _userManager = userManager;
     }
 
+    /// <summary>Sends the signed-in user to the dashboard for their role.</summary>
     public async Task<IActionResult> Index()
     {
         var user = await _userManager.GetUserAsync(User);
@@ -42,6 +48,10 @@ public class DashboardController : Controller
         return RedirectToAction(nameof(Student));
     }
 
+    /// <summary>
+    /// Returns the current user if they are a non-admin staff member with a
+    /// department; otherwise null.
+    /// </summary>
     private async Task<ApplicationUser?> GetDepartmentStaffAsync()
     {
         var user = await _userManager.GetUserAsync(User);
@@ -57,6 +67,10 @@ public class DashboardController : Controller
         return user;
     }
 
+    /// <summary>
+    /// Staff view of one request in their department, including its notes.
+    /// </summary>
+    /// <param name="id">Id of the maintenance request.</param>
     [HttpGet]
     public async Task<IActionResult> StaffDetails(int id)
     {
@@ -82,153 +96,9 @@ public class DashboardController : Controller
         return View(request);
     }
 
-    [HttpPost]
-    public async Task<IActionResult> ResolveWithNote(
-        int id, string? text)
-    {
-        var staff = await GetDepartmentStaffAsync();
-
-        if (staff == null)
-            return Forbid();
-
-        if (string.IsNullOrWhiteSpace(text) || text.Length > 1500)
-        {
-            TempData["Error"] =
-                "A resolution note must be between 1 and 1500 characters.";
-
-            return RedirectToAction(nameof(StaffDetails), new { id });
-        }
-
-        await using var transaction =
-            await _context.Database.BeginTransactionAsync();
-
-        var now = DateTime.UtcNow;
-
-        var changed = await _context.MaintenanceRequests
-            .Where(r =>
-                r.Id == id &&
-                r.DepartmentId == staff.DepartmentId &&
-                r.Status == RequestStatus.InProgress)
-            .ExecuteUpdateAsync(s => s
-                .SetProperty(r => r.Status, RequestStatus.Completed)
-                .SetProperty(r => r.DateResolved, (DateTime?)now));
-
-        if (changed == 0)
-            return NotFound();
-
-        _context.Notes.Add(new Note
-        {
-            Text = text.Trim(),
-            AuthorId = staff.Id,
-            MaintenanceRequestId = id,
-            IsResolution = true
-        });
-
-        await _context.SaveChangesAsync();
-        await transaction.CommitAsync();
-
-        return RedirectToAction(nameof(StaffDetails), new { id });
-    }
-
-    [HttpPost]
-    public async Task<IActionResult> EditResolutionNote(
-        int id, int noteId, string? text)
-    {
-        var staff = await GetDepartmentStaffAsync();
-
-        if (staff == null)
-            return Forbid();
-
-        var note = await _context.Notes.FirstOrDefaultAsync(n =>
-            n.Id == noteId &&
-            n.MaintenanceRequestId == id &&
-            n.AuthorId == staff.Id &&
-            n.IsResolution &&
-            n.MaintenanceRequest!.DepartmentId == staff.DepartmentId);
-
-        if (note == null)
-            return NotFound();
-
-        if (string.IsNullOrWhiteSpace(text) || text.Length > 1500)
-        {
-            TempData["Error"] =
-                "A resolution note must be between 1 and 1500 characters.";
-
-            return RedirectToAction(nameof(StaffDetails), new { id });
-        }
-
-        note.Text = text.Trim();
-
-        await _context.SaveChangesAsync();
-
-        return RedirectToAction(nameof(StaffDetails), new { id });
-    }
-
-    [HttpPost]
-    public async Task<IActionResult> DeleteResolutionNote(
-        int id, int noteId)
-    {
-        var staff = await GetDepartmentStaffAsync();
-
-        if (staff == null)
-            return Forbid();
-
-        var note = await _context.Notes.FirstOrDefaultAsync(n =>
-            n.Id == noteId &&
-            n.MaintenanceRequestId == id &&
-            n.AuthorId == staff.Id &&
-            n.IsResolution &&
-            n.MaintenanceRequest!.DepartmentId == staff.DepartmentId);
-
-        if (note == null)
-            return NotFound();
-
-        _context.Notes.Remove(note);
-
-        await _context.SaveChangesAsync();
-
-        return RedirectToAction(nameof(StaffDetails), new { id });
-    }
-
-    [HttpPost]
-    public async Task<IActionResult> AddResolutionNote(
-        int id, string? text)
-    {
-        var staff = await GetDepartmentStaffAsync();
-
-        if (staff == null)
-            return Forbid();
-
-        var requestExists = await _context.MaintenanceRequests
-            .AnyAsync(r =>
-                r.Id == id &&
-                r.DepartmentId == staff.DepartmentId &&
-                r.Status == RequestStatus.Completed);
-
-        if (!requestExists)
-            return NotFound();
-
-        if (string.IsNullOrWhiteSpace(text) || text.Length > 1500)
-        {
-            TempData["Error"] =
-                "A resolution note must be between 1 and 1500 characters.";
-
-            return RedirectToAction(nameof(StaffDetails), new { id });
-        }
-
-        _context.Notes.Add(new Note
-        {
-            Text = text.Trim(),
-            AuthorId = staff.Id,
-            MaintenanceRequestId = id,
-            IsResolution = true
-        });
-
-        await _context.SaveChangesAsync();
-
-        return RedirectToAction(nameof(StaffDetails), new { id });
-    }
-
+    /// <summary>Student dashboard: the student's own visible requests.</summary>
+    /// <param name="status">Optional status filter.</param>
+    /// <param name="search">Optional text search (description or building).</param>
     [HttpGet]
     public async Task<IActionResult> Student(
         RequestStatus? status, string? search)
@@ -273,6 +143,10 @@ public class DashboardController : Controller
             .ToListAsync());
     }
 
+    /// <summary>Staff dashboard: all requests for the staff member's department.</summary>
+    /// <param name="status">Optional status filter.</param>
+    /// <param name="priority">Optional priority filter.</param>
+    /// <param name="search">Optional text search (description, building, submitter email).</param>
     [HttpGet]
     public async Task<IActionResult> Staff(
         RequestStatus? status,
@@ -333,6 +207,8 @@ public class DashboardController : Controller
             .ToListAsync());
     }
 
+    /// <summary>Admin dashboard: list of user accounts with their roles.</summary>
+    /// <param name="search">Optional email search.</param>
     [HttpGet]
     public async Task<IActionResult> Admin(string? search)
     {
@@ -371,6 +247,8 @@ public class DashboardController : Controller
         return View(dashboardUsers);
     }
 
+    /// <summary>Admin view of one user: roles, departments and their requests.</summary>
+    /// <param name="id">Id of the user account.</param>
     [HttpGet]
     public async Task<IActionResult> UserProfile(string id)
     {
@@ -407,6 +285,7 @@ public class DashboardController : Controller
     }
 }
 
+/// <summary>A user account paired with its role names, for the admin dashboard.</summary>
 public record DashboardUser(
     ApplicationUser User,
     IList<string> Roles);
