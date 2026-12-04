@@ -7,11 +7,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CampusRequests.Controllers;
 
+
+/// <summary>Student pages: create, list, view and hide requests. Staff and admins are blocked.</summary>
 [Authorize(Roles = "Student")]
 public class RequestsController(ApplicationDbContext db) : Controller
 {
+    /// <summary>Shows the new-request form.</summary>
     public IActionResult Create() => View();
 
+    /// <summary>Lists the student's own requests.</summary>
     public async Task<IActionResult> Index()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -26,6 +30,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return View(requests);
     }
 
+    /// <summary>Shows one of the student's requests with its notes.</summary>
     public async Task<IActionResult> Details(int id)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -46,93 +51,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return View(request);
     }
 
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> AddNote(int id, string text)
-    {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-
-        var request = await db.MaintenanceRequests
-            .FirstOrDefaultAsync(r =>
-                r.Id == id &&
-                r.SubmitterId == userId);
-
-        if (request == null)
-            return RedirectToAction(nameof(Index));
-
-        if (string.IsNullOrWhiteSpace(text) || text.Length > 1500)
-        {
-            TempData["Error"] =
-                "A note must be between 1 and 1500 characters.";
-
-            return RedirectToAction(nameof(Details), new { id });
-        }
-
-        db.Notes.Add(new Note
-        {
-            Text = text.Trim(),
-            MaintenanceRequestId = id,
-            AuthorId = userId,
-            IsResolution = false
-        });
-
-        await db.SaveChangesAsync();
-
-        return RedirectToAction(nameof(Details), new { id });
-    }
-
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> EditNote(
-        int id, int noteId, string? text)
-    {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        var note = await db.Notes.FirstOrDefaultAsync(n =>
-            n.Id == noteId &&
-            n.MaintenanceRequestId == id &&
-            n.AuthorId == userId &&
-            !n.IsResolution &&
-            n.MaintenanceRequest!.SubmitterId == userId);
-
-        if (note == null)
-            return NotFound();
-
-        if (string.IsNullOrWhiteSpace(text) || text.Length > 1500)
-        {
-            TempData["Error"] =
-                "A note must be between 1 and 1500 characters.";
-
-            return RedirectToAction(nameof(Details), new { id });
-        }
-
-        note.Text = text.Trim();
-
-        await db.SaveChangesAsync();
-
-        return RedirectToAction(nameof(Details), new { id });
-    }
-
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteNote(int id, int noteId)
-    {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        var note = await db.Notes.FirstOrDefaultAsync(n =>
-            n.Id == noteId &&
-            n.MaintenanceRequestId == id &&
-            n.AuthorId == userId &&
-            !n.IsResolution &&
-            n.MaintenanceRequest!.SubmitterId == userId);
-
-        if (note == null)
-            return NotFound();
-
-        db.Notes.Remove(note);
-
-        await db.SaveChangesAsync();
-
-        return RedirectToAction(nameof(Details), new { id });
-    }
-
+    /// <summary>Hides a request from the student's list.</summary>
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Hide(int id)
     {
@@ -161,6 +80,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    /// <summary>Blocks Staff and Admin users from this controller.</summary>
     public override void OnActionExecuting(
         Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext context)
     {
