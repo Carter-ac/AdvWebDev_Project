@@ -4,7 +4,6 @@ using CampusRequests.Data;
 using CampusRequests.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-//This will get the ID from a logged in user for authentication (That way not just anyone can request maintenance (submitterID))
 
 namespace CampusRequests.Controllers.Api;
 
@@ -14,20 +13,22 @@ public class MaintenanceRequestsController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
 
-      public MaintenanceRequestsController(ApplicationDbContext context)
+    public MaintenanceRequestsController(ApplicationDbContext context)
     {
         _context = context;
     }
 
-
-    
     [HttpPost]
     [Authorize(Roles = "Student")]
-    public async Task<IActionResult> Create(CreateMaintenanceRequest request)
+    public async Task<IActionResult> Create(
+        CreateMaintenanceRequest request)
     {
-        
-        var category = await _context.Categories.FindAsync(request.CategoryId);
-        var building = await _context.Buildings.FirstOrDefaultAsync(b => b.ArcGisBuildingId == request.BuildingId);
+        var category = await _context.Categories
+            .FindAsync(request.CategoryId);
+
+        var building = await _context.Buildings
+            .FirstOrDefaultAsync(b =>
+                b.ArcGisBuildingId == request.BuildingId);
 
         if (building == null)
         {
@@ -39,7 +40,9 @@ public class MaintenanceRequestsController : ControllerBase
             return BadRequest("Category doesnt exist");
         }
 
-        var tags = await _context.Tags.Where(t => request.TagIds.Contains(t.Id)).ToListAsync();
+        var tags = await _context.Tags
+            .Where(t => request.TagIds.Contains(t.Id))
+            .ToListAsync();
 
         var newRequest = new MaintenanceRequest
         {
@@ -48,15 +51,17 @@ public class MaintenanceRequestsController : ControllerBase
             BuildingId = building.Id,
             CategoryId = request.CategoryId,
             DepartmentId = category.DepartmentId,
-            SubmitterId = User.FindFirstValue(ClaimTypes.NameIdentifier)!,
+            SubmitterId = User.FindFirstValue(
+                ClaimTypes.NameIdentifier)!,
             Tags = tags
         };
 
         _context.MaintenanceRequests.Add(newRequest);
+
         await _context.SaveChangesAsync();
 
         return Ok(new
-        {           
+        {
             newRequest.Id,
             newRequest.Description,
             newRequest.Room,
@@ -65,11 +70,8 @@ public class MaintenanceRequestsController : ControllerBase
             newRequest.DepartmentId,
             Tags = newRequest.Tags.Select(t => t.Name)
         });
-        //So originally, maintenance request had a collection of tags but tags had a collection of requests creating a loop. I could not figure it out for the life of me so Chat helped me out by telling me to return only the info needed instead of the entire object.
     }
-    
-    /// Returns the id and status of the current student's visible requests,
-    /// so the page can refresh status badges without a reload.
+
     [HttpGet("mine")]
     [Authorize(Roles = "Student")]
     public async Task<IActionResult> Mine()
@@ -77,27 +79,45 @@ public class MaintenanceRequestsController : ControllerBase
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
         var items = await _context.MaintenanceRequests
-            .Where(r => r.SubmitterId == userId && !r.HiddenBySubmit)
-            .Select(r => new { r.Id, Status = r.Status.ToString() })
+            .Where(r =>
+                r.SubmitterId == userId &&
+                !r.HiddenBySubmit)
+            .Select(r => new
+            {
+                r.Id,
+                Status = r.Status.ToString()
+            })
             .ToListAsync();
 
         return Ok(items);
     }
 
-    //Owner or admin can update a request
     [HttpPut("{id}")]
     [Authorize]
-    public async Task<IActionResult> Update(int id, CreateMaintenanceRequest update)
+    public async Task<IActionResult> Update(
+        int id, CreateMaintenanceRequest update)
     {
-        var request = await _context.MaintenanceRequests.Include(r => r.Tags).FirstOrDefaultAsync(r => r.Id == id);
-        if (request == null) return NotFound();
+        var request = await _context.MaintenanceRequests
+            .Include(r => r.Tags)
+            .FirstOrDefaultAsync(r => r.Id == id);
 
-        if (request.SubmitterId != User.FindFirstValue(ClaimTypes.NameIdentifier)
-            && !User.IsInRole("Admin"))
+        if (request == null)
+            return NotFound();
+
+        if (request.SubmitterId !=
+            User.FindFirstValue(ClaimTypes.NameIdentifier) &&
+            !User.IsInRole("Admin"))
+        {
             return Forbid();
+        }
 
-        var category = await _context.Categories.FindAsync(update.CategoryId);
-        var building = await _context.Buildings.FirstOrDefaultAsync(b => b.ArcGisBuildingId == update.BuildingId);
+        var category = await _context.Categories
+            .FindAsync(update.CategoryId);
+
+        var building = await _context.Buildings
+            .FirstOrDefaultAsync(b =>
+                b.ArcGisBuildingId == update.BuildingId);
+
         if (category == null || building == null)
             return BadRequest("Category or building doesn't exist");
 
@@ -106,44 +126,50 @@ public class MaintenanceRequestsController : ControllerBase
         request.BuildingId = building.Id;
         request.CategoryId = category.Id;
         request.DepartmentId = category.DepartmentId;
-        request.Tags = await _context.Tags.Where(t => update.TagIds.Contains(t.Id)).ToListAsync();
+
+        request.Tags = await _context.Tags
+            .Where(t => update.TagIds.Contains(t.Id))
+            .ToListAsync();
 
         await _context.SaveChangesAsync();
+
         return NoContent();
     }
 
-//Its a delete, admin only
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
-        var request = await _context.MaintenanceRequests.FindAsync(id);
+        var request = await _context.MaintenanceRequests
+            .FindAsync(id);
 
         if (request == null)
             return NotFound();
 
         _context.MaintenanceRequests.Remove(request);
+
         await _context.SaveChangesAsync();
 
         return NoContent();
     }
-
-
-
-
-    //Allows staff to claim requests in their department
 
     [HttpPut("{id}/claim")]
     [Authorize(Roles = "Staff")]
     public async Task<IActionResult> Claim(int id)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         var staff = await _context.Users.FindAsync(userId);
 
-        var request = await _context.MaintenanceRequests.FindAsync(id);
+        var request = await _context.MaintenanceRequests
+            .FindAsync(id);
 
-        if (request == null || request.DepartmentId != staff?.DepartmentId || request.Status != RequestStatus.Submitted)
-        return NotFound();
+        if (request == null ||
+            request.DepartmentId != staff?.DepartmentId ||
+            request.Status != RequestStatus.Submitted)
+        {
+            return NotFound();
+        }
 
         request.Status = RequestStatus.InProgress;
 
@@ -152,35 +178,69 @@ public class MaintenanceRequestsController : ControllerBase
         return NoContent();
     }
 
-
-//Turns an inprogress to complete / resolves
     [HttpPut("{id}/resolve")]
     [Authorize(Roles = "Staff")]
-    public async Task<IActionResult> Resolve(int id)
+    public async Task<IActionResult> Resolve(
+        int id, [FromBody] string? text)
     {
+        if (User.IsInRole("Admin"))
+            return Forbid();
+
+        if (string.IsNullOrWhiteSpace(text) || text.Length > 1500)
+        {
+            return BadRequest(
+                "A resolution note must be between 1 and 1500 characters.");
+        }
+
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         var staff = await _context.Users.FindAsync(userId);
 
-        var request = await _context.MaintenanceRequests.FindAsync(id);
+        if (staff == null || staff.DepartmentId == null)
+            return Forbid();
 
-        if (request == null || request.DepartmentId != staff?.DepartmentId || request.Status != RequestStatus.InProgress)
-        return NotFound();
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync();
 
-        request.Status = RequestStatus.Completed;
-        request.DateResolved = DateTime.UtcNow;
+        var now = DateTime.UtcNow;
+
+        var changed = await _context.MaintenanceRequests
+            .Where(r =>
+                r.Id == id &&
+                r.DepartmentId == staff.DepartmentId &&
+                r.Status == RequestStatus.InProgress)
+            .ExecuteUpdateAsync(s => s
+                .SetProperty(r => r.Status, RequestStatus.Completed)
+                .SetProperty(r => r.DateResolved, (DateTime?)now));
+
+        if (changed == 0)
+            return NotFound();
+
+        _context.Notes.Add(new Note
+        {
+            Text = text.Trim(),
+            AuthorId = staff.Id,
+            MaintenanceRequestId = id,
+            IsResolution = true
+        });
 
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return NoContent();
     }
 
     [HttpPut("{id}/priority")]
     [Authorize(Roles = "Staff")]
-    public async Task<IActionResult> UpdatePriority(int id, [FromBody] int priority)
+    public async Task<IActionResult> UpdatePriority(
+        int id, [FromBody] int priority)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         var staff = await _context.Users.FindAsync(userId);
-        var request = await _context.MaintenanceRequests.FindAsync(id);
+
+        var request = await _context.MaintenanceRequests
+            .FindAsync(id);
 
         if (request == null)
             return NotFound();
@@ -189,12 +249,15 @@ public class MaintenanceRequestsController : ControllerBase
             return Forbid();
 
         if (priority < 1 || priority > 5)
-            return BadRequest("Priority must be between 1 and 5. (1 being lowest, 5 being highest)");
+        {
+            return BadRequest(
+                "Priority must be between 1 and 5. (1 being lowest, 5 being highest)");
+        }
 
         request.Priority = priority;
+
         await _context.SaveChangesAsync();
 
         return NoContent();
     }
-
 }
