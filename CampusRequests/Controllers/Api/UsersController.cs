@@ -10,6 +10,8 @@ namespace CampusRequests.Controllers.Api;
 [ApiController]
 [Route("api/users")]
 [Authorize(Roles = "Admin")]
+
+/// <summary>REST API for user accounts. Admin only.</summary>
 public class UsersController(UserManager<ApplicationUser> users, ApplicationDbContext db) : ControllerBase
 {
     public class RoleInput
@@ -18,7 +20,7 @@ public class UsersController(UserManager<ApplicationUser> users, ApplicationDbCo
         public int? DepartmentId { get; set; }
     }
 
-    // Change a user's role
+    /// <summary>Changes a user's role (and department for staff).</summary>
     [HttpPut("{id}/role")]
     public async Task<IActionResult> SetRole(string id, RoleInput input)
     {

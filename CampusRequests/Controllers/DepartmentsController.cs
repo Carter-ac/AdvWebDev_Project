@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CampusRequests.Controllers;
 
-/// Admin page for managing departments. The page itself calls /api/departments.
+/// <summary>Shows the departments admin page.</summary>
 [Authorize(Roles = "Admin")]
 public class DepartmentsController(ApplicationDbContext db) : Controller
 {

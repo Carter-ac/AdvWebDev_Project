@@ -11,13 +11,13 @@ if (!buildingMap.start('map')) {
   selectedBuilding.textContent = 'The map is not working. Use the search box.';
 }
 
-//search box
+// Search box
 const buildingSearch = document.querySelector("#buildingSearch");
 const buildingResults = document.querySelector("#buildingResults");
 let buildings = [];
 
 
-//takes the data from the JSON file for the list
+// Loads buildings from the API for the search box.
 async function loadBuildings() {
     const response = await fetch('/data/buildings.json');
 
@@ -29,7 +29,7 @@ async function loadBuildings() {
     return data.features.map(feature => feature.attributes);
 }
 
-//will load the cateogry from the API
+// Loads categories from the API into the category dropdown.
 async function loadCategories() {
     const response = await fetch('/api/categories');
 
@@ -47,7 +47,7 @@ async function loadCategories() {
     })
 }
 
-
+// Loads tags from the API as checkboxes
 async function loadTags() {
     const response = await fetch("/api/tags");
 
@@ -72,13 +72,7 @@ async function loadTags() {
     })
 }
 
-
-
-
-
-
-
-//Search feature
+// Shows building matches under the search box.
 function showBuildingResults() {
     const search = buildingSearch.value.toLowerCase();
 
@@ -117,7 +111,7 @@ function showBuildingResults() {
 buildingSearch.addEventListener('input', showBuildingResults);
 buildingSearch.addEventListener('focus', showBuildingResults);
 
-//The list would never close once clicked on, this should watch and make sure it closes if you click off it if since it blocks the map
+// The list would never close once clicked on, this should watch and make sure it closes if you click off it if since it blocks the map
 document.addEventListener('click', (event) => {
     if (!event.target.closest('#buildingSearch') && !event.target.closest('#buildingResults')) {
         buildingResults.style.display = 'none';
@@ -125,7 +119,7 @@ document.addEventListener('click', (event) => {
 });
 
 
-//Test to load the buildings, kinda self explanatory
+// Test to load the buildings, kinda self explanatory
 loadBuildings().then(data => {
     buildings = data;
 });

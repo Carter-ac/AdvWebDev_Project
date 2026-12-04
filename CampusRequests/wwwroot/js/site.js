@@ -33,8 +33,7 @@ function confirmDialog(message, { title = 'Please confirm', okText = 'Delete', o
     });
 }
 
-//Site-wide delete/confirm behavior.
- 
+// Reads data-confirm-* attributes into confirmDialog options.
 function confirmOptions(el) {
     return {
         title: el.dataset.confirmTitle ?? 'Please confirm',

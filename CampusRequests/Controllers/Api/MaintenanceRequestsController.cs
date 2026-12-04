@@ -9,6 +9,8 @@ namespace CampusRequests.Controllers.Api;
 
 [ApiController]
 [Route("api/requests")]
+
+/// <summary>REST API for maintenance requests (student, staff and admin actions).</summary>
 public class MaintenanceRequestsController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
@@ -18,6 +20,7 @@ public class MaintenanceRequestsController : ControllerBase
         _context = context;
     }
 
+    /// <summary>Student submits a new request.</summary>
     [HttpPost]
     [Authorize(Roles = "Student")]
     public async Task<IActionResult> Create(
@@ -72,6 +75,7 @@ public class MaintenanceRequestsController : ControllerBase
         });
     }
 
+    /// <summary>Returns the signed-in student's requests (used for live status updates).</summary>
     [HttpGet("mine")]
     [Authorize(Roles = "Student")]
     public async Task<IActionResult> Mine()
@@ -92,6 +96,7 @@ public class MaintenanceRequestsController : ControllerBase
         return Ok(items);
     }
 
+    /// <summary>Owner or admin edits a request.</summary>
     [HttpPut("{id}")]
     [Authorize]
     public async Task<IActionResult> Update(
@@ -136,6 +141,7 @@ public class MaintenanceRequestsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Admin deletes a request.</summary>
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
@@ -153,6 +159,7 @@ public class MaintenanceRequestsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Staff claims a request in their department (sets In Progress).</summary>
     [HttpPut("{id}/claim")]
     [Authorize(Roles = "Staff")]
     public async Task<IActionResult> Claim(int id)
@@ -178,6 +185,7 @@ public class MaintenanceRequestsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Staff resolves an in-progress request and records a resolution note.</summary>
     [HttpPut("{id}/resolve")]
     [Authorize(Roles = "Staff")]
     public async Task<IActionResult> Resolve(
@@ -230,6 +238,7 @@ public class MaintenanceRequestsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Staff sets a request's priority (1-5).</summary>
     [HttpPut("{id}/priority")]
     [Authorize(Roles = "Staff")]
     public async Task<IActionResult> UpdatePriority(

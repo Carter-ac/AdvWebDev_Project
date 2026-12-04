@@ -7,11 +7,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CampusRequests.Controllers;
 
+
+/// <summary>Student pages: create, list, view and hide requests. Staff and admins are blocked.</summary>
 [Authorize(Roles = "Student")]
 public class RequestsController(ApplicationDbContext db) : Controller
 {
+    /// <summary>Shows the new-request form.</summary>
     public IActionResult Create() => View();
 
+    /// <summary>Lists the student's own requests.</summary>
     public async Task<IActionResult> Index()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -26,6 +30,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return View(requests);
     }
 
+    /// <summary>Shows one of the student's requests with its notes.</summary>
     public async Task<IActionResult> Details(int id)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -46,6 +51,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return View(request);
     }
 
+    /// <summary>Hides a request from the student's list.</summary>
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Hide(int id)
     {
@@ -74,6 +80,7 @@ public class RequestsController(ApplicationDbContext db) : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    /// <summary>Blocks Staff and Admin users from this controller.</summary>
     public override void OnActionExecuting(
         Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext context)
     {

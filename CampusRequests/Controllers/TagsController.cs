@@ -6,6 +6,7 @@ using CampusRequests.Models;
 
 namespace CampusRequests.Controllers;
 
+/// <summary>Admin pages for managing tags.</summary>
 [Authorize(Roles = "Admin")]
 public class TagsController : Controller
 {
@@ -16,11 +17,14 @@ public class TagsController : Controller
         _context = context;
     }
 
+    /// <summary>Lists tags.</summary>
     public async Task<IActionResult> Index()
     {
         var tags = await _context.Tags.ToListAsync();
         return View(tags);
     }
+
+    /// <summary>Creates a tag.</summary>
     [HttpPost]
     public async Task<IActionResult> Create(Tag tag)
     {
@@ -30,7 +34,7 @@ public class TagsController : Controller
         return RedirectToAction("Index");
     }
 
-    //Opens the page and loads it
+    /// <summary>Shows the edit form.</summary>
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -42,7 +46,7 @@ public class TagsController : Controller
     }
 
 
-    //This one saves the changes
+    /// <summary>Saves tag changes.</summary>
     [HttpPost]
     public async Task<IActionResult> Edit(Tag tag)
     {
@@ -57,6 +61,7 @@ public class TagsController : Controller
         return RedirectToAction("Index");
     }
 
+    /// <summary>Deletes a tag.</summary>
     [HttpPost]
     public async Task<IActionResult> Delete(int id)
     {
